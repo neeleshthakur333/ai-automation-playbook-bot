@@ -1,0 +1,47 @@
+name: Daily AI Automation Playbook Auto-Poster
+
+on:
+  schedule:
+    # 10:00 AM, 3:00 PM, 8:00 PM EST (15:00, 20:00, 01:00 UTC)
+    - cron: '0 15,20,1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Never run two posts at the same time, so the same repo can't be posted twice.
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # No requirements.txt: the poster uses only the Python standard library.
+      - name: Run auto-poster
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # Uses the TELEGRAM_CHANNEL_ID secret when set, otherwise the public channel handle.
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL_ID || '@AIAutomationPlaybook' }}
+          # Optional: when both are set, each post is cross-posted to Bluesky.
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: python3 auto_post.py
+      - name: Save posted history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted_urls.json
+          if git diff --staged --quiet; then
+            echo "posted_urls.json unchanged"
+            exit 0
+          fi
+          git commit -m "Update posted_urls.json [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
