@@ -21,3 +21,13 @@ Yeh `ai-personal-skills` ek **3 sibling skills ki standalone series** hai jo aap
 1. **01 — Human Writing:** Removes AI writing tells from posts, captions, and emails using Wikipedia's editorial guide.
 2. **02 — Human Speaking:** Keeps voice calls and voice memos brief, natural, and TTS-safe in Hinglish/English with numbers spelled out as English words.
 3. **03 — Credit Saver:** Minimizes credit and token burn using script-first execution, silent routines, batched calls, and minimal interactive escalation.
+
+---
+
+## Standalone Device Note — Keep Pixel 7 Awake During Voice Calls
+
+### English
+- **Rule:** Keep the Pixel 7 screen ON and unlocked during active voice conversations with Grok Bot — both while charging and while on battery (not charging) — and keep the Tailscale ADB connection alive so live phone operations are never interrupted by the lock screen.
+
+### Hinglish
+- **Rule:** Grok Bot ke saath active voice calls ke dauran Pixel 7 ki screen hamesha ON aur unlocked rakho — chahe phone charging par ho ya bina charging ke (battery par) — aur Tailscale ADB connection alive rakho taaki lock screen ki wajah se koi bhi live operation block na ho.
