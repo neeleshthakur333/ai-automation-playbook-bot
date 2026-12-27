@@ -5,6 +5,8 @@ description: Use this skill on routine tasks (monitoring, backups, status checks
 
 # Credit Saver — Token & Execution Efficiency Skill
 
+> **Standalone Separation Note:** This `credit-saver` skill is a standalone reusable skill, completely separate from and not bundled with other unit repositories (such as `neeleshthakur333/ai-automation-playbook-bot`). Treat it as an independent operational skill that can be reused across any assistant or workflow.
+
 Use this skill by default on routine operations, monitoring, backups, status checks, and recurring workflows to minimize credit and token burn without sacrificing accuracy.
 
 ## 1. Script-First Execution
