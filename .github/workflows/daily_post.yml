@@ -2,9 +2,16 @@ name: Daily AI Automation Playbook Auto-Poster
 
 on:
   schedule:
-    # 10:00 AM, 3:00 PM, 8:00 PM EST (15:00, 20:00, 01:00 UTC)
-    - cron: '0 15,20,1 * * *'
+    # 10:17 AM, 3:17 PM, 8:17 PM EST (15:17, 20:17, 01:17 UTC)
+    # Off-minute schedule avoids the busiest GitHub Actions start times.
+    - cron: '17 1,15,20 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview the next post without publishing or changing history'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -20,20 +27,32 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        id: checkout
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # No requirements.txt: the poster uses only the Python standard library.
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests -v
+      # No third-party requirements: the poster uses only the Python standard library.
       - name: Run auto-poster
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           # Uses the TELEGRAM_CHANNEL_ID secret when set, otherwise the public channel handle.
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL_ID || '@AIAutomationPlaybook' }}
           # Optional: when both are set, each post is cross-posted to Bluesky.
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-        run: python3 auto_post.py
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 auto_post.py --dry-run
+          else
+            python3 auto_post.py
+          fi
       - name: Save posted history
+        # Preserve history even if a later step fails after Telegram accepted a post.
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -43,5 +62,16 @@ jobs:
             exit 0
           fi
           git commit -m "Update posted_urls.json [skip ci]"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+              exit 0
+            fi
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              git rebase --abort
+              echo "History rebase conflict; manual recovery is required" >&2
+              exit 1
+            fi
+            echo "Saving history failed (attempt $attempt of 3)" >&2
+            sleep $((attempt * 3))
+          done
+          exit 1
