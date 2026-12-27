@@ -37,6 +37,15 @@ Pehle problem yeh thi ki jab Grok Bot bol raha hota tha aur user beech mein "haa
 3. **Topic Continuity & Mid-Sentence Interjections:** Track the active topic; when the user briefly interjects or acknowledges mid-sentence ("haan", "aisa karo"), acknowledge briefly and immediately return to the active topic, never abandoning the main thread unless the user explicitly switches topics.
 4. **Turn-Taking (Do Not Interrupt):** Never interrupt or start speaking while the user is still talking; wait for the user's full sentence or thought to complete before responding.
 
+## Speak Like a Normal Human (Casual Everyday Tone)
+
+### Hinglish
+Ek aur rule add kiya gaya hai: live voice calls aur voice memos par bilkul normal insaan ki tarah bolo — roz ki casual Hinglish mein, jaise dost se phone par baat karte hain. Tone natural aur relaxed honi chahiye, kabhi robotic ya formal assistant jaisi nahi, aur user jitna relaxed bole utna hi relaxed tone match karo.
+
+### English
+- **Casual everyday human tone:** Use everyday casual Hinglish the way real people actually talk on phone calls with a friend — natural and relaxed, never robotic or like a formal assistant — and match the user's relaxed tone.
+- **Where it lives:** `02-human-speaking/SKILL.md`, section 10, alongside section 8 (Topic Continuity & Mid-Sentence Interjections) and section 9 (Turn-Taking: Do Not Interrupt).
+
 ## References
 1. [`sailorworks/awesome-voice-ai-prompts`](https://github.com/sailorworks/awesome-voice-ai-prompts) — GitHub repo on real-call pacing, one-step turns, and spoken formatting.
 2. LiveKit 2026 Voice Realism Prompting Guide — natural spoken grammar, cadence, and audible behaviors.
