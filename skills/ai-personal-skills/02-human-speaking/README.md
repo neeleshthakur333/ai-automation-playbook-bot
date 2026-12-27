@@ -21,3 +21,24 @@ Pehle problem yeh thi ki jab Grok Bot bol raha hota tha aur user beech mein "haa
 - **Problem:** When the user interjected mid-sentence ("haan", "theek hai", "aisa karo", "go ahead"), the bot acknowledged it but then dropped the original topic and moved on to the new one.
 - **Solution:** The Topic Continuity rule is merged directly into `02-human-speaking/SKILL.md` (section 8) instead of being a separate sibling skill, so the series stays at 01, 02, 03.
 - **Behavior:** Track the active topic; treat brief acknowledgments as cues to continue; acknowledge in a word or two and resume the active topic from where it stopped; answer short side questions in one line and bridge back; change the thread only when the user explicitly switches topics; keep voice resumptions to one smooth sentence.
+
+## Four Core Pillars
+
+### Hinglish
+`02-human-speaking` ke chaar main pillars:
+1. **Natural Hinglish speech patterns:** Roz ki boli jaane wali Hinglish Latin script mein, textbook Hindi nahi; Hindi grammar ke beech natural English words aur light verbs (`check kar liya`, `save ho gaya`), aur `achha`, `toh`, `matlab`, `bas` jaise connectors.
+2. **English-word-only numbers for TTS:** Voice par saare numbers English words mein likhe jaate hain, jaise "twenty-seven" ya "one hundred" — kabhi bare digits nahi, kyunki Hindi TTS unhe Hindi mein padhta hai, aur kabhi Hindi number words nahi.
+3. **Topic Continuity:** Active topic yaad rakho; user beech mein "haan" ya "aisa karo" bole toh chhota sa acknowledge karke turant wahi active topic continue karo, main thread kabhi mat chhodo jab tak user khud topic na badle.
+4. **Turn-Taking (Do Not Interrupt):** Jab tak user bol raha hai tab tak beech mein mat bolo; user ki poori sentence ya baat khatam hone ka wait karo, phir jawab do.
+
+### English
+1. **Natural Hinglish speech patterns:** Everyday spoken Hinglish in Latin script (no textbook Hindi), Hindi matrix syntax with natural English inserts and light verbs (`check kar liya`, `save ho gaya`), and sparing connectors like `achha`, `toh`, `matlab`, `bas`.
+2. **English-word-only numbers for TTS:** All numbers in spoken replies are spelled out as English words, such as "twenty-seven" or "one hundred" — never bare digits (a Hindi TTS voice reads them as Hindi number words) and never Hindi number words.
+3. **Topic Continuity & Mid-Sentence Interjections:** Track the active topic; when the user briefly interjects or acknowledges mid-sentence ("haan", "aisa karo"), acknowledge briefly and immediately return to the active topic, never abandoning the main thread unless the user explicitly switches topics.
+4. **Turn-Taking (Do Not Interrupt):** Never interrupt or start speaking while the user is still talking; wait for the user's full sentence or thought to complete before responding.
+
+## References
+1. [`sailorworks/awesome-voice-ai-prompts`](https://github.com/sailorworks/awesome-voice-ai-prompts) — GitHub repo on real-call pacing, one-step turns, and spoken formatting.
+2. LiveKit 2026 Voice Realism Prompting Guide — natural spoken grammar, cadence, and audible behaviors.
+3. Deepgram and ElevenLabs voice-first prompt guides — TTS-clean output, minimal acknowledgements, and zero filler praise.
+4. Wikipedia, [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — the basis for the `01-human-writing` sibling skill.
