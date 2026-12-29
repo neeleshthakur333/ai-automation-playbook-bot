@@ -2,9 +2,12 @@ name: Daily AI Automation Playbook Auto-Poster
 
 on:
   schedule:
-    # 10:17 AM, 3:17 PM, 8:17 PM EST (15:17, 20:17, 01:17 UTC)
-    # Off-minute schedule avoids the busiest GitHub Actions start times.
-    - cron: '17 1,15,20 * * *'
+    # Poll every 30 minutes. GitHub often starts scheduled runs hours late and
+    # drops some events, so the slot gate decides whether this run may publish.
+    # America/Toronto keeps the :17/:47 poll aligned with 10:17, 15:17, 20:17
+    # across daylight saving time.
+    - cron: '17,47 * * * *'
+      timezone: "America/Toronto"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -33,8 +36,20 @@ jobs:
           python-version: '3.12'
       - name: Run offline tests
         run: python3 -m unittest discover -s tests -v
+      - name: Decide whether this run should post
+        id: gate
+        run: |
+          DRY_RUN=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_RUN=true
+          fi
+          python3 schedule_gate.py decide --event "${{ github.event_name }}" --dry-run "$DRY_RUN"
       # No third-party requirements: the poster uses only the Python standard library.
+      - name: Snapshot post history
+        if: ${{ steps.gate.outputs.should_post == 'true' }}
+        run: sha256sum posted_urls.json > /tmp/posted_urls.sha256
       - name: Run auto-poster
+        if: ${{ steps.gate.outputs.should_post == 'true' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -50,15 +65,23 @@ jobs:
           else
             python3 auto_post.py
           fi
+      - name: Record filled slot
+        if: ${{ steps.gate.outputs.should_post == 'true' && steps.gate.outputs.record_slot == 'true' }}
+        run: |
+          if sha256sum --status -c /tmp/posted_urls.sha256; then
+            echo "No new post was published; leaving slot ${{ steps.gate.outputs.slot_id }} open"
+            exit 0
+          fi
+          python3 schedule_gate.py record --slot-id "${{ steps.gate.outputs.slot_id }}"
       - name: Save posted history
         # Preserve history even if a later step fails after Telegram accepted a post.
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add posted_urls.json
+          git add posted_urls.json posted_slots.json
           if git diff --staged --quiet; then
-            echo "posted_urls.json unchanged"
+            echo "post history unchanged"
             exit 0
           fi
           git commit -m "Update posted_urls.json [skip ci]"
