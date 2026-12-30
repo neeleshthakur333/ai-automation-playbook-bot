@@ -23,6 +23,9 @@ import json
 import os
 import subprocess
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -129,10 +132,70 @@ def history_commit_time(hist_file=HIST_FILE):
     return parse_timestamp(output) if output else None
 
 
+def repository_is_shallow():
+    try:
+        output = subprocess.check_output(
+            ["git", "rev-parse", "--is-shallow-repository"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return output == "true"
+
+
+def github_history_time(hist_file=HIST_FILE):
+    '''Look up the latest history commit when the checkout does not contain it.'''
+    repository = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not repository:
+        return None
+    params = {"path": Path(hist_file).as_posix(), "per_page": "1"}
+    ref = os.environ.get("GITHUB_SHA", "").strip()
+    if ref:
+        params["sha"] = ref
+    api = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
+    url = f"{api}/repos/{repository}/commits?{urllib.parse.urlencode(params)}"
+    headers = {
+        "User-Agent": "AIAutomationPlaybook-schedule-gate",
+        "Accept": "application/vnd.github+json",
+    }
+    token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            commits = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(commits, list) or not commits:
+            return None
+        commit = commits[0]["commit"]
+        value = (commit.get("committer") or {}).get("date") or (commit.get("author") or {}).get("date")
+        return parse_timestamp(value)
+    except (OSError, urllib.error.URLError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+        print(f"WARNING: could not read post history from GitHub ({type(exc).__name__})", file=sys.stderr)
+        return None
+
+
+def has_no_previous_posts(hist_file=HIST_FILE):
+    try:
+        return json.loads(Path(hist_file).read_text(encoding="utf-8")) == []
+    except (OSError, ValueError):
+        return False
+
+
 def last_posted_at(state, hist_file=HIST_FILE):
     stamped = parse_timestamp(state.get("last_posted_at"))
     committed = history_commit_time(hist_file)
-    times = [stamp for stamp in (stamped, committed) if stamp is not None]
+    remote = None
+    if repository_is_shallow():
+        # A shallow boundary may hide the history or attribute every file to
+        # the boundary commit, even when that commit did not change the file.
+        remote = github_history_time(hist_file)
+        if remote is not None:
+            committed = None
+    elif committed is None:
+        remote = github_history_time(hist_file)
+    times = [stamp for stamp in (stamped, committed, remote) if stamp is not None]
     return max(times) if times else None
 
 
@@ -175,6 +238,11 @@ def decide(now=None, event="schedule", dry_run=False, state=None, posted_at=None
         state = load_state()
     if posted_at is None:
         posted_at = last_posted_at(state)
+        if posted_at is None and not has_no_previous_posts(HIST_FILE):
+            result["reason"] = (
+                "last post time is unknown; skipping scheduled post to prevent a burst"
+            )
+            return result
 
     if slot_filled(state, slot, posted_at):
         result["reason"] = f"slot {ident} already filled"

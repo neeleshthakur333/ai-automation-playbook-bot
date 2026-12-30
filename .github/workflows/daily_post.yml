@@ -31,6 +31,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         id: checkout
+        with:
+          # The schedule gate needs the last commit that changed posted_urls.json.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -38,6 +41,8 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Decide whether this run should post
         id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           DRY_RUN=false
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then

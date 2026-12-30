@@ -28,6 +28,10 @@ class ScheduleGateTests(unittest.TestCase):
         self.stack_state = mock.patch.object(schedule_gate, "STATE_FILE", self.state_path)
         self.stack_hist = mock.patch.object(schedule_gate, "HIST_FILE", self.hist_path)
         self.stack_git = mock.patch.object(schedule_gate, "history_commit_time", return_value=None)
+        for name, value in (("github_history_time", None), ("repository_is_shallow", False)):
+            patcher = mock.patch.object(schedule_gate, name, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
         self.stack_state.start()
         self.stack_hist.start()
         self.stack_git.start()
