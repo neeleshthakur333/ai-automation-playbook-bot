@@ -4,3 +4,5 @@
 *.env
 __pycache__/
 *.pyc
+discovery-preview.json
+*.softened.txt

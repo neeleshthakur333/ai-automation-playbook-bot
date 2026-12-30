@@ -24,7 +24,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         id: checkout
@@ -34,6 +34,21 @@ jobs:
       - name: Run offline tests
         run: python3 -m unittest discover -s tests -v
       # No third-party requirements: the poster uses only the Python standard library.
+      - name: Stage 1 discovery (last30days, free sources only)
+        # Builds discovery/topic_queue.json for the Playbook bot's daily pipeline.
+        # Never fails the posting job; writes nothing when the queue is unchanged.
+        continue-on-error: true
+        env:
+          DISCOVERY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+        run: |
+          if [ "$DISCOVERY_DRY_RUN" = "true" ]; then
+            python3 scripts/discover_topics.py --dry-run > discovery-preview.json
+            echo "Discovery preview (dry run, nothing saved):"
+            python3 -c "import json;d=json.load(open('discovery-preview.json'));print(json.dumps(d['sources'],indent=1));[print('-',c['score'],c['title'][:90],c['github_repos']) for c in d['candidates'][:15]]"
+            rm -f discovery-preview.json
+          else
+            python3 scripts/discover_topics.py
+          fi
       - name: Run auto-poster
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -58,6 +73,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add posted_urls.json
           if [ -f post_messages.json ]; then git add post_messages.json; fi
+          if [ -f discovery/topic_queue.json ]; then git add discovery/topic_queue.json; fi
           if git diff --staged --quiet; then
             echo "posted_urls.json unchanged"
             exit 0
