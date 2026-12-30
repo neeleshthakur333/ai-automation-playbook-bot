@@ -1,0 +1,47 @@
+name: Telegram automatic comment replies
+
+on:
+  schedule:
+    # Every 3 hours. Starts replying automatically once the bot is added to the discussion group.
+    - cron: '43 0,3,6,9,12,15,18,21 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview replies without sending or saving state'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-comment-replies
+  cancel-in-progress: false
+
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Reply to comments
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL_ID || '@AIAutomationPlaybook' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 comment_replies.py --dry-run
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            python3 comment_replies.py --send --persist-git
+          fi

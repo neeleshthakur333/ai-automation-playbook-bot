@@ -27,7 +27,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         id: checkout
@@ -45,6 +45,23 @@ jobs:
           fi
           python3 schedule_gate.py decide --event "${{ github.event_name }}" --dry-run "$DRY_RUN"
       # No third-party requirements: the poster uses only the Python standard library.
+      - name: Stage 1 discovery (last30days, free sources only)
+        # Polling runs every 30 minutes; discover only when a post may be made.
+        if: ${{ steps.gate.outputs.should_post == 'true' }}
+        # Builds discovery/topic_queue.json for the Playbook bot's daily pipeline.
+        # Never fails the posting job; writes nothing when the queue is unchanged.
+        continue-on-error: true
+        env:
+          DISCOVERY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+        run: |
+          if [ "$DISCOVERY_DRY_RUN" = "true" ]; then
+            python3 scripts/discover_topics.py --dry-run > discovery-preview.json
+            echo "Discovery preview (dry run, nothing saved):"
+            python3 -c "import json;d=json.load(open('discovery-preview.json'));print(json.dumps(d['sources'],indent=1));[print('-',c['score'],c['title'][:90],c['github_repos']) for c in d['candidates'][:15]]"
+            rm -f discovery-preview.json
+          else
+            python3 scripts/discover_topics.py
+          fi
       - name: Snapshot post history
         if: ${{ steps.gate.outputs.should_post == 'true' }}
         run: sha256sum posted_urls.json > /tmp/posted_urls.sha256
@@ -80,6 +97,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add posted_urls.json posted_slots.json
+          if [ -f post_messages.json ]; then git add post_messages.json; fi
+          if [ -f discovery/topic_queue.json ]; then git add discovery/topic_queue.json; fi
           if git diff --staged --quiet; then
             echo "post history unchanged"
             exit 0

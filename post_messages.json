@@ -1,0 +1,162 @@
+{
+  "github.com/simstudioai/sim": {
+    "repo_url": "https://github.com/simstudioai/sim",
+    "name": "simstudioai/sim",
+    "description": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability.",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "telegram": {
+      "message_id": 2,
+      "url": "https://t.me/AIAutomationPlaybook/2"
+    },
+    "recovered": true
+  },
+  "github.com/droidrun/mobilerun": {
+    "repo_url": "https://github.com/droidrun/mobilerun",
+    "name": "droidrun/mobilerun",
+    "description": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖",
+    "language": "Python",
+    "license": "MIT",
+    "telegram": {
+      "message_id": 3,
+      "url": "https://t.me/AIAutomationPlaybook/3"
+    },
+    "recovered": true
+  },
+  "github.com/brijr/gui": {
+    "repo_url": "https://github.com/brijr/gui",
+    "name": "brijr/gui",
+    "description": "Design real interfaces with your own AI agents",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "telegram": {
+      "message_id": 5,
+      "url": "https://t.me/AIAutomationPlaybook/5"
+    },
+    "recovered": true,
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5m22ri4mc2n",
+      "cid": "bafyreidth7blucepkkj6jimikfonhgnlv6v4pkkyf67dhqflvsqzi6dfoa",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5m22ri4mc2n"
+    }
+  },
+  "github.com/unslothai/unsloth": {
+    "repo_url": "https://github.com/unslothai/unsloth",
+    "name": "unslothai/unsloth",
+    "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "telegram": {
+      "message_id": 14,
+      "url": "https://t.me/AIAutomationPlaybook/14"
+    },
+    "recovered": true,
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5ofi3dnyd2b",
+      "cid": "bafyreieoqzpil36ntxu4g5h5w5wfu6bq36if4ejngmkoxznkj5ly2yucvi",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5ofi3dnyd2b"
+    }
+  },
+  "github.com/hanxiao/omni-macos": {
+    "repo_url": "https://github.com/hanxiao/omni-macos",
+    "name": "hanxiao/omni-macos",
+    "description": "Omni for Mac: semantic search over your documents, code, scans, photos, recordings and videos, in any language. A native macOS app that runs entirely on Apple silicon, with a command line and MCP server for AI agents.",
+    "language": "Swift",
+    "license": "Apache-2.0",
+    "telegram": {
+      "message_id": 15,
+      "url": "https://t.me/AIAutomationPlaybook/15"
+    },
+    "recovered": true,
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5otczhazn2o",
+      "cid": "bafyreigh7jj42lzjptdmjriqhh4z7a7ppidupmwehtntfe4gmgurjbufwi",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5otczhazn2o"
+    }
+  },
+  "github.com/opensandbox-group/opensandbox": {
+    "repo_url": "https://github.com/opensandbox-group/OpenSandbox",
+    "name": "opensandbox-group/OpenSandbox",
+    "description": "Secure, Fast, and Extensible Sandbox runtime for AI agents.",
+    "language": "Go",
+    "license": "Apache-2.0",
+    "telegram": {
+      "message_id": 18,
+      "url": "https://t.me/AIAutomationPlaybook/18"
+    },
+    "recovered": true,
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5potwqmna2d",
+      "cid": "bafyreiestzzrr6mhqe2hsuztjcu3cdezphji7udpo24ncwyx6ibi7sjf6q",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5potwqmna2d"
+    }
+  },
+  "github.com/bex-co/bex": {
+    "repo_url": "https://github.com/bex-co/bex",
+    "name": "bex-co/bex",
+    "description": "The open-source Render alternative — AI-native. Git push → build → deploy on your own infrastructure; agents are first-class users.",
+    "language": "Go",
+    "license": "Apache-2.0",
+    "telegram": {
+      "message_id": 19,
+      "url": "https://t.me/AIAutomationPlaybook/19"
+    },
+    "recovered": true,
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5renhrift2o",
+      "cid": "bafyreidrwjo4fiinz6xgxdxtx2l4dvbwsus6v5lgpbf2z4be23secgsymu",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5renhrift2o"
+    }
+  },
+  "github.com/simplexai-labs/linger": {
+    "repo_url": "https://github.com/simplexai-labs/linger",
+    "name": "simplexai-labs/linger",
+    "description": "Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by bringing powerful local AI to everyday computers through efficient model–harness co-design, so everyone can run their own.",
+    "language": "TypeScript",
+    "license": null,
+    "telegram": {
+      "message_id": 22,
+      "url": "https://t.me/AIAutomationPlaybook/22"
+    },
+    "recovered": true,
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5s7ynoly32q",
+      "cid": "bafyreicehf4pqayua2spgz733blzkgnftgsjjypehn2xdk4e4n5q3g6ntq",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5s7ynoly32q"
+    }
+  },
+  "github.com/openbot-hub/openbot": {
+    "repo_url": "https://github.com/openbot-hub/openbot",
+    "name": "openbot-hub/openbot",
+    "description": "OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace.",
+    "language": "TypeScript",
+    "license": null,
+    "telegram": {
+      "message_id": 23,
+      "url": "https://t.me/AIAutomationPlaybook/23"
+    },
+    "recovered": true,
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5tn6rizor2b",
+      "cid": "bafyreicu5aozj7s3zqo7svqcs4yqruzxi5gkzroeuirmj7s4aox2f2kfry",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5tn6rizor2b"
+    }
+  },
+  "github.com/future-agi/future-agi": {
+    "repo_url": "https://github.com/future-agi/future-agi",
+    "name": "future-agi/future-agi",
+    "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "telegram": {
+      "message_id": 24,
+      "url": "https://t.me/AIAutomationPlaybook/24"
+    },
+    "recovered": true,
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5uoysbvlf2c",
+      "cid": "bafyreie7txjju5xixqk44gu7rspthhxfwtzet36qq7moalw7cxixz3wmhm",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5uoysbvlf2c"
+    }
+  }
+}

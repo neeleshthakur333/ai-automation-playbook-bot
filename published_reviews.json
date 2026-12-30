@@ -1,0 +1,82 @@
+{
+  "github.com/brijr/gui": {
+    "repo_url": "https://github.com/brijr/gui",
+    "name": "brijr/gui",
+    "description": "Design real interfaces with your own AI agents",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "telegram_photo": {
+      "message_id": 6,
+      "url": "https://t.me/AIAutomationPlaybook/6"
+    },
+    "telegram_review": {
+      "message_id": 7,
+      "url": "https://t.me/AIAutomationPlaybook/7"
+    },
+    "text": "Following up on our earlier Gui post (https://t.me/AIAutomationPlaybook/5), we installed brijr/gui and tried its point-and-edit loop.\n\nGui is a desktop app for Mac, Windows and Linux. You open your local web app in its preview, click an element in Design mode, and tell your coding agent what to change. It uses an agent already on your computer and doesn't include a model. Version we tested: 0.1.0-alpha.56, Apache-2.0.\n\nBuilding from source on Debian Linux with Bun 1.4.4 took two extra fixes. The first bun install failed after 8 seconds because make and g++ were missing, which node-pty needs to compile on Linux. After installing build-essential, it finished in 2 seconds. bun run build passed in 20 seconds, but the Electron binary was never downloaded, so we ran node node_modules/electron/install.js ourselves (3 seconds).\n\nFor the agent we installed OpenCode 1.19.6 with npm in 7 seconds. Gui lists OpenCode in its agent picker, and once selected it showed as \"Ready\" with no sign-in. Its free Big Pickle model answered without an account or API key.\n\nThe edit test: we made a small static page, \"Bean There Coffee\", with an \"Order now\" button. Gui served it at 127.0.0.1 on its own. We turned on Design mode, clicked the button, and it got a numbered \"1 Button\" badge in the chat. Then we asked: change this button's label to \"Order beans\" and make its background green (#2e7d32).\n\nOpenCode finished in 21 seconds over 8 steps. It changed the label in index.html and added \"#order-btn { background: #2e7d32; }\" to styles.css. git diff showed only those two changes, and the preview updated to a green \"Order beans\" button. One odd note: OpenCode said the screenshot Gui attached \"wasn't viewable in this session\", but it still found the right button and line.\n\nLimits: we only tried OpenCode with one free model on a plain HTML page, not Claude Code, Codex or a React/Vite project. In bun run check, 3 fast tests failed and the run was cut off before finishing.\n\nVerdict: on Linux it builds with a couple of setup bumps, and the point-and-edit loop worked with a free agent and no login.\n\nhttps://github.com/brijr/gui"
+  },
+  "github.com/simstudioai/sim": {
+    "repo_url": "https://github.com/simstudioai/sim",
+    "name": "simstudioai/sim",
+    "description": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability.",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "telegram_photo": {
+      "message_id": 10,
+      "url": "https://t.me/AIAutomationPlaybook/10"
+    },
+    "telegram_review": {
+      "message_id": 11,
+      "url": "https://t.me/AIAutomationPlaybook/11"
+    },
+    "text": "Following up on our earlier Sim Studio post (https://t.me/AIAutomationPlaybook/2), we installed Sim on Linux and ran a workflow on our own machine.\n\nOur first try was the development server from source. Installing dependencies with Bun took 11 seconds. The first signup page took about 57 seconds to open, and when we opened the workflow canvas, the dev server had reached 9.4 GB of RAM. The 15 GB machine ran out of memory and Linux killed the processes.\n\nWe then ran Sim's official prebuilt production images without Docker, using local PostgreSQL and Redis. The app was healthy 8.5 seconds after starting. After testing, the main app was using about 1.8 GB of RAM. The extracted app and realtime images take up roughly 4.4 GB on disk.\n\nIn the visual editor, we built a three-block workflow: Start, a JavaScript function that calculates an order total with 13% HST, and a second function that decides on shipping. Sim connected each new block automatically. A CA$50 order came to CA$56.50 with free shipping in 558 ms on the first run. We changed it to a CA$14 order, and the next run returned CA$15.82 with standard shipping in 37 ms. A deliberate error stopped the workflow and appeared in the logs. The workflow was still there after reloading the page.\n\nSim needs both PostgreSQL and Redis to run. Its logs also listed \"1 credit\" against each of these runs, including the failed one. We didn't test AI agents or third-party integrations, so this only covers plain workflow execution.\n\nhttps://github.com/simstudioai/sim"
+  },
+  "github.com/droidrun/mobilerun": {
+    "repo_url": "https://github.com/droidrun/mobilerun",
+    "name": "droidrun/mobilerun",
+    "description": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖",
+    "language": "Python",
+    "license": "MIT",
+    "telegram_photo": {
+      "message_id": 12,
+      "url": "https://t.me/AIAutomationPlaybook/12"
+    },
+    "telegram_review": {
+      "message_id": 13,
+      "url": "https://t.me/AIAutomationPlaybook/13"
+    },
+    "text": "We posted about MobileRun, formerly DroidRun, yesterday (https://t.me/AIAutomationPlaybook/3). Today we tried it on a real Pixel 7 running Android 17, connected over Tailscale.\n\nInstalling droidrun 0.7.5 in a Python virtual environment worked. The package is now called mobilerun, and the old droidrun command prints a rename warning. We installed Portal 0.7.28 on the phone and enabled its accessibility service for the test.\n\nWe used the MobileRun CLI to open Fossify Math and tap out 2 + 3. It read the calculator screen back correctly as 5 and took the screenshot above. Each separate CLI command took a while to start, so a longer test would be better run from one Python script.\n\nWith accessibility disabled, MobileRun could still list the phone, but its ping reported that Portal wasn't enabled. We turned accessibility off again after testing. We only tried direct CLI commands this time, not natural-language tasks with an AI model.\n\nOur separate ADB test runner also passed all 13 checks on the calculator, including rotation and a smaller screen, with no crashes or ANRs.\n\nhttps://github.com/droidrun/mobilerun"
+  },
+  "github.com/taehnkim/webxtract": {
+    "repo_url": "https://github.com/taehnkim/webxtract",
+    "name": "taehnkim/webxtract",
+    "description": "99KB ML model for extracting fields from HTML",
+    "language": "JavaScript",
+    "license": "MIT",
+    "telegram_photo": {
+      "message_id": 16,
+      "url": "https://t.me/AIAutomationPlaybook/16"
+    },
+    "telegram_review": {
+      "message_id": 17,
+      "url": "https://t.me/AIAutomationPlaybook/17"
+    },
+    "text": "We tested Webxtract v0.0.7 (taehnkim/webxtract), a new MIT open-source library trending on X and GitHub (979 stars in 6 days). It packs a quantized ML model into under 100 KB gzipped to pull clean article text, metadata, and Markdown with YAML frontmatter straight from raw HTML.\n\nThe problem it solves: AI agents and RAG pipelines waste tokens and money sending raw HTML menus and boilerplate to LLMs or paid scraping APIs.\n\nWhat happened when we ran it on Linux (Node 24, $0, no API keys):\n- Build and tests: npm install took 1.91s, build took 0.21s, and all 152 unit tests passed in 1.02s.\n- Verified bundle size (gzip-9): 96.76 KiB for Node, 97.43 KiB for browser, with zero runtime dependencies.\n- Live pages (Markdown + YAML frontmatter): Paul Graham's essay (32.7 KB HTML) ran in 39.2 ms (4,258 words). Wikipedia's 2.3 MB Artificial Intelligence page ran in 356.1 ms (25,211 words).\n- Batching: 5 pages ran in 378 ms sequentially vs 634 ms with 4 worker threads (worker startup only pays off on larger batches).\n- Local playground: running node site/dev-server.mjs worked out of the box and extracted a sample Wikipedia page in 35.6 ms (screenshot above).\n\nHonest caveats:\n- It only parses HTML you already fetched. It does not fetch URLs or run page JavaScript.\n- On Hacker News, extractorType correctly returned \"discussion\", but isArticle still returned true. On Webxtract's own GitHub page, publishedAt picked up 2012-01-01 from an example date inside the README.\n- JavaScript and TypeScript only for now; Python support is unreleased.\n\nFounder and C-suite verdict: GO for Node/TypeScript AI automation pipelines. At $0 per page on CPU, it is a fast local pre-LLM cleaning step as long as you pair it with your own fetcher and sanity-check dates on non-article pages.\n\nhttps://github.com/taehnkim/webxtract"
+  },
+  "github.com/farrashaykar/not-just-x": {
+    "repo_url": "https://github.com/farrashaykar/not-just-x",
+    "name": "farrashaykar/not-just-x",
+    "description": "Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.",
+    "language": "JavaScript",
+    "license": "MIT",
+    "telegram_photo": {
+      "message_id": 20,
+      "url": "https://t.me/AIAutomationPlaybook/20"
+    },
+    "telegram_review": {
+      "message_id": 21,
+      "url": "https://t.me/AIAutomationPlaybook/21"
+    },
+    "text": "We tried not-just-x v0.6.0, an MIT-licensed editing skill by Farras Haykar that appeared on GitHub today and had 637 stars when we picked it. We picked it after seeing it mentioned on X. It checks and edits automated drafts that repeat stock phrases, and compares the two versions to catch changed dates or prices.\n\nFor the test, we wrote a made-up social post for a coffee shop starting preorders on January 4, 2027. We copied the skill into an OpenCode project on Linux and ran the rewrite with its free DeepSeek v4.1 Flash model. The agent finished two editing passes in 42.8 seconds. The post went from 125 words to 84, and the tool's \"slop\" score dropped from 87 to 0. It kept the $18 price, the quote, the ordering link and the sign-off.\n\nWe then changed a copy ourselves, editing the date, price and link and changing \"may help\" to \"will help\". The fact checker caught all of those. It also raised one harmless warning on the good edit, because cutting \"not just a challenge\" removed a negative word. The rewritten post still tells people to place an order twice, so we'd read the result before posting it. All 199 of the project's tests passed in 1.4 seconds.\n\nThe score is a weak way to tell who wrote something. On 50 human-written English texts from the project's own dataset, 7 scored 50 or higher. The author's comparison also put this skill sixth out of seven for English rewrites, slightly behind a plain editing prompt.\n\nOur founder and C-suite review was a conditional yes for using it as a final editing check on automated content. We wouldn't build a standalone editing business around it without trying it with paying agencies first.\n\nThe checker runs locally with Node 20 or newer and no dependencies. Rewriting needs an agent. Our run cost $0 and needed no API key, though the draft did go to a hosted free model, so use a local model for private text.\n\nVerdict: worth adding before publication if someone still reads the edited draft. https://github.com/farrashaykar/not-just-x"
+  }
+}
