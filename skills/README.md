@@ -18,5 +18,9 @@ Third-party skills wired into the AI Automation Playbook loop. See [`../PIPELINE
 | image | [`image/`](./image/SKILL.md) | 5. Annotated screenshots, social graphics and thumbnails | MIT ([LICENSE](./image/LICENSE)) | coreyhaines31/marketingskills @ 47035bb |
 | technical-video-script | [`technical-video-script/`](./technical-video-script/SKILL.md) | 5. YouTube episode scripts | MIT ([LICENSE](./technical-video-script/LICENSE)) | samber/developer-relations-skills @ 2b1c9c9 |
 | systematic-debugging | [`systematic-debugging/`](./systematic-debugging/SKILL.md) | 4. Diagnosing failed installs and end-to-end tests | MIT ([LICENSE](./systematic-debugging/LICENSE)) | obra/superpowers @ 522986d |
+| content-strategy | [`content-strategy/`](./content-strategy/SKILL.md) | Growth: planning content and distributing reviews | MIT ([LICENSE](./content-strategy/LICENSE)) | coreyhaines31/marketingskills @ 47035bb |
+| lead-magnets | [`lead-magnets/`](./lead-magnets/SKILL.md) | Growth: free checklists and resources that attract subscribers | MIT ([LICENSE](./lead-magnets/LICENSE)) | coreyhaines31/marketingskills @ 47035bb |
+| referrals | [`referrals/`](./referrals/SKILL.md) | Growth: word of mouth and sharing prompts | MIT ([LICENSE](./referrals/LICENSE)) | coreyhaines31/marketingskills @ 47035bb |
+| launch | [`launch/`](./launch/SKILL.md) | Growth: channel launch and major announcements | MIT ([LICENSE](./launch/LICENSE)) | coreyhaines31/marketingskills @ 47035bb |
 
 The last30days demo media in `assets/` was left out to keep the repo small; nothing else was changed.
