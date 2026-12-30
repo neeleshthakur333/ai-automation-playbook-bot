@@ -23,6 +23,9 @@ from pathlib import Path
 
 import bluesky
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+import claim_check  # Stage 5 quality gate (content-research-and-sourcing)
+
 HIST_FILE = Path("posted_urls.json")
 
 SEARCHES = [
@@ -295,6 +298,65 @@ def cross_post_bluesky(text: str, teaser: str = ""):
         return None
 
 
+def _softening_edits(plain, rep):
+    """Return (before, after) pairs that turn plain into rep["text"]."""
+    edits = []
+    current = plain
+    for c in rep["claims"]:
+        if c.get("action") != "softened":
+            continue
+        if c["status"] == "mismatch" and c.get("soften_from"):
+            before, after = c["soften_from"], c["soften_to"]
+            if current.count(before) == 1:
+                current = current.replace(before, after, 1)
+                edits.append((before, after))
+        elif c["status"] == "hype":
+            m = re.search(c["soften_regex"], current, flags=re.I)
+            if m:
+                repl = c["soften_to"]
+                after = repl[:1].upper() + repl[1:] if m.group(0)[:1].isupper() else repl
+                edits.append((m.group(0), after))
+                current = current[:m.start()] + after + current[m.end():]
+    return edits
+
+
+def quality_gate(text, teaser, repo_url, repo=None):
+    """Check the announcement against its primary source before publishing.
+
+    Returns the (possibly softened) texts, or None when the post must be blocked
+    so the caller moves on to the next candidate.
+    """
+    plain = bluesky.html_to_text(text)
+    # The search result is itself GitHub API data fetched moments ago, so it is
+    # the primary source; this also keeps offline tests off the network.
+    known = {repo["full_name"]: repo} if isinstance(repo, dict) and isinstance(repo.get("full_name"), str) else None
+    tg = claim_check.check(plain, [repo_url], known_repos=known)
+    bs = claim_check.check(teaser, [repo_url], known_repos=known)
+    for label, rep in (("Telegram", tg), ("Bluesky", bs)):
+        for c in rep["claims"]:
+            if c["status"] != "verified":
+                warn(f"CLAIM_CHECK {label}: {c['status']}: {c['claim']}" + (f" -> {c.get('action')}" if c.get("action") else ""))
+    if tg["verdict"] == "block" or bs["verdict"] == "block":
+        warn(f"CLAIM_CHECK blocked {repo_url}; trying the next candidate")
+        return None
+    if tg["verdict"] == "softened":
+        fixed = text
+        for before, after in _softening_edits(plain, tg):
+            esc_before = html.escape(before, quote=False)
+            if fixed.count(esc_before) != 1:
+                fixed = None
+                break
+            fixed = fixed.replace(esc_before, html.escape(after, quote=False), 1)
+        if fixed is None or bluesky.html_to_text(fixed) != tg["text"]:
+            warn(f"CLAIM_CHECK could not apply softening safely to {repo_url}; trying the next candidate")
+            return None
+        text = fixed
+    if bs["verdict"] == "softened":
+        teaser = bs["text"]
+    print(f"CLAIM_CHECK {repo_url}: telegram={tg['verdict']} bluesky={bs['verdict']}")
+    return text, teaser
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="Preview the next post without publishing or saving history")
@@ -329,6 +391,10 @@ def main(argv=None):
             text = build_telegram_text(repo_url, name, stars, desc, details)
             # Build both versions before publishing so formatting errors cannot split a post.
             teaser = build_bluesky_announcement(repo_url, name, stars, desc)
+            gate = quality_gate(text, teaser, repo_url, repo)
+            if gate is None:
+                continue
+            text, teaser = gate
             if args.dry_run:
                 print("DRY RUN - nothing will be published\n")
                 print(text)

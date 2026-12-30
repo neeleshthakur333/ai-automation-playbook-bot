@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-30T12:24:45Z",
+  "sources": {
+    "x": {
+      "status": "skipped",
+      "note": "no host X envelope supplied; X needs the Playbook bot's free X tools"
+    },
+    "last30days:hackernews": {
+      "status": "ok",
+      "count": 17
+    },
+    "last30days:reddit": {
+      "status": "unreachable"
+    },
+    "reddit_rss": {
+      "status": "unreachable",
+      "count": 0,
+      "error": "HTTP 404"
+    }
+  },
+  "candidates": [
+    {
+      "title": "Ask HN: Why don't we accelerate AI faster?",
+      "url": "https://news.ycombinator.com/item?id=51018530",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-23",
+      "score": 964,
+      "github_repos": [
+        "https://github.com/davidaluu/Phil"
+      ]
+    },
+    {
+      "title": "RedClaw, an open-source red team for AI agents",
+      "url": "https://github.com/1clawAI/redclaw",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28",
+      "score": 17,
+      "github_repos": [
+        "https://github.com/1clawAI/redclaw"
+      ]
+    },
+    {
+      "title": "Show HN: OpenSpans – Open-source router for AI agent traces, in Rust",
+      "url": "https://github.com/openspans/openspans",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-17",
+      "score": 9,
+      "github_repos": [
+        "https://github.com/openspans/openspans"
+      ]
+    },
+    {
+      "title": "Show HN: Fincept – open-source finance terminal operated by AI agents",
+      "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-30",
+      "score": 4,
+      "github_repos": [
+        "https://github.com/Fincept-Corporation/FinceptTerminal"
+      ]
+    },
+    {
+      "title": "Show HN: Isolyn a policy-driven execution engine for Wasmtime and gVisor",
+      "url": "https://github.com/aamirabid-org/isolyn",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-15",
+      "score": 4,
+      "github_repos": [
+        "https://github.com/aamirabid-org/isolyn"
+      ]
+    },
+    {
+      "title": "Show HN: Open-source guardrails for AI coding agents",
+      "url": "https://github.com/sigmashakeinc/sigmashake",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-21",
+      "score": 3,
+      "github_repos": [
+        "https://github.com/sigmashakeinc/sigmashake"
+      ]
+    },
+    {
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-23",
+      "score": 2760,
+      "github_repos": []
+    },
+    {
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-24",
+      "score": 2047,
+      "github_repos": []
+    },
+    {
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-22",
+      "score": 1935,
+      "github_repos": []
+    },
+    {
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-26",
+      "score": 1683,
+      "github_repos": []
+    },
+    {
+      "title": "Show HN: Charter – open-source AI agents builder, alternative to Dify",
+      "url": "https://charterhq.io/",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-28",
+      "score": 4,
+      "github_repos": []
+    },
+    {
+      "title": "Developers build an open-source OS that runs AI agents inside an Nvidia GPU",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/developers-build-an-open-source-os-that-runs-ai-agents-inside-an-nvidia-gpu-gcpu-ditches-cpu-round-trips-to-run-bash-git-and-python-in-vram-claims-sandboxes-130x-faster-than-on-a-cpu",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-18",
+      "score": 3,
+      "github_repos": []
+    }
+  ]
+}
