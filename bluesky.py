@@ -151,8 +151,8 @@ def build_facets(text: str):
     return facets
 
 
-def post_to_bluesky(handle: str, app_password: str, text: str) -> str:
-    """Create one Bluesky post. Returns the public https://bsky.app/... URL."""
+def create_post(handle: str, app_password: str, text: str, reply=None, image=None, alt="") -> dict:
+    """Create a Bluesky post and return uri, cid and public url."""
     if len(graphemes(text)) > HARD_GRAPHEMES or len(text.encode("utf-8")) > HARD_BYTES:
         raise ValueError("Bluesky post exceeds 300 graphemes or 3000 UTF-8 bytes")
     session = _post_json(f"{PDS}/xrpc/com.atproto.server.createSession",
@@ -165,7 +165,34 @@ def post_to_bluesky(handle: str, app_password: str, text: str) -> str:
         "langs": ["en"],
         "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
     }
+    if reply:
+        ref = {"uri": reply["uri"], "cid": reply["cid"]}
+        root = reply.get("root") or ref
+        record["reply"] = {"root": {"uri": root["uri"], "cid": root["cid"]}, "parent": ref}
+    if image:
+        data, mime, width, height = image
+        req = urllib.request.Request(
+            f"{PDS}/xrpc/com.atproto.repo.uploadBlob", data=data,
+            headers={"Authorization": f"Bearer {jwt}", "Content-Type": mime}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=40) as resp:
+                blob = json.loads(resp.read().decode("utf-8"))["blob"]
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"Bluesky image upload failed with HTTP {e.code}") from None
+        img = {"image": blob, "alt": alt}
+        if width and height:
+            img["aspectRatio"] = {"width": width, "height": height}
+        record["embed"] = {"$type": "app.bsky.embed.images", "images": [img]}
     res = _post_json(f"{PDS}/xrpc/com.atproto.repo.createRecord",
                      {"repo": did, "collection": "app.bsky.feed.post", "record": record}, token=jwt)
     rkey = res["uri"].rsplit("/", 1)[-1]
-    return f"https://bsky.app/profile/{handle}/post/{rkey}"
+    return {"uri": res["uri"], "cid": res["cid"],
+            "url": f"https://bsky.app/profile/{handle}/post/{rkey}"}
+
+
+def post_to_bluesky(handle: str, app_password: str, text: str, reply=None, on_created=None) -> str:
+    """Create one Bluesky post. Returns the public https://bsky.app/... URL."""
+    res = create_post(handle, app_password, text, reply=reply)
+    if on_created:
+        on_created(res)
+    return res["url"]

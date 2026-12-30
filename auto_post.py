@@ -9,6 +9,7 @@ Usage:
   python3 auto_post.py --dry-run  # preview only; no posts and no history changes
 """
 import argparse
+import datetime
 import html
 import json
 import os
@@ -75,6 +76,27 @@ def save_history(urls):
     tmp = HIST_FILE.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(urls, indent=2) + "\n", encoding="utf-8")
     tmp.replace(HIST_FILE)
+
+
+def mapping_file():
+    return HIST_FILE.with_name("post_messages.json")
+
+
+def load_mapping():
+    path = mapping_file()
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not all(isinstance(v, dict) for v in data.values()):
+        raise RuntimeError("post_messages.json must be a JSON object")
+    return data
+
+
+def save_mapping(data):
+    path = mapping_file()
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
 
 def search_repos(query, sort):
@@ -158,17 +180,52 @@ def candidate(repo, seen):
     return clean_url, name, stars, desc
 
 
-def build_telegram_text(repo_url, name, stars, desc):
+def repo_details(repo):
+    repo = repo or {}
+    lic = repo.get("license") or {}
+    spdx = lic.get("spdx_id") if isinstance(lic, dict) else None
+    return {
+        "language": repo.get("language") if isinstance(repo.get("language"), str) else None,
+        "license": spdx if isinstance(spdx, str) and spdx and spdx != "NOASSERTION" else None,
+    }
+
+
+def build_telegram_text(repo_url, name, stars, desc, details=None):
     desc = bluesky.shorten(desc, 1000)
+    details = details or {}
+    meta = [f"⭐ {stars:,} stars"]
+    if details.get("language"):
+        meta.append("💻 " + html.escape(details["language"]))
+    if details.get("license"):
+        meta.append("📄 " + html.escape(details["license"]))
     return (
-        f"<b>{html.escape(name)} ({stars:,} GitHub stars)</b>\n\n"
+        f"📦 <b>{html.escape(name)}</b>\n\n"
         f"{html.escape(desc)}\n\n"
-        f'<a href="{html.escape(repo_url, quote=True)}">{html.escape(repo_url.removeprefix("https://"))}</a>\n\n'
+        + " · ".join(meta) + "\n\n"
+        f'🔗 <a href="{html.escape(repo_url, quote=True)}">{html.escape(repo_url.removeprefix("https://"))}</a>\n\n'
+        "💬 Have you used this tool? Tell us in the comments.\n\n"
         "#AIAutomation #OpenSource"
     )
 
 
-def send_telegram(text: str):
+def announcement_markup(repo_url):
+    return {"inline_keyboard": [[{"text": "🔗 GitHub repo", "url": repo_url}]]}
+
+
+def build_bluesky_announcement(repo_url, name, stars, desc):
+    head = f"📦 {name} · ⭐ {stars:,}\n\n"
+    tail = f"\n\n{repo_url}"
+    budget = bluesky.MAX_CHARS - len(bluesky.graphemes(head + tail))
+    if budget < 20:
+        return bluesky.build_bluesky_text(build_telegram_text(repo_url, name, stars, desc))
+    result = head + bluesky.shorten(desc, budget) + tail
+    while len(result.encode("utf-8")) > bluesky.HARD_BYTES and budget > 0:
+        budget -= 10
+        result = head + bluesky.shorten(desc, max(0, budget)) + tail
+    return result
+
+
+def send_telegram(text: str, repo_url: str = ""):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         raise RuntimeError("TELEGRAM_BOT_TOKEN is not set")
@@ -176,12 +233,15 @@ def send_telegram(text: str):
     if len(bluesky.html_to_text(text).encode("utf-16-le")) // 2 > 4096:
         raise RuntimeError("Telegram message exceeds 4096 characters")
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    payload = json.dumps({
+    body = {
         "chat_id": channel,
         "text": text,
         "parse_mode": "HTML",
         "disable_web_page_preview": False,
-    }).encode("utf-8")
+    }
+    if repo_url:
+        body["reply_markup"] = announcement_markup(repo_url)
+    payload = json.dumps(body).encode("utf-8")
 
     for attempt in range(2):
         req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
@@ -214,7 +274,7 @@ def send_telegram(text: str):
     raise RuntimeError("Telegram request failed")
 
 
-def cross_post_bluesky(text: str):
+def cross_post_bluesky(text: str, teaser: str = ""):
     handle = os.environ.get("BLUESKY_HANDLE", "").strip()
     password = os.environ.get("BLUESKY_APP_PASSWORD", "").strip()
     if not handle or not password:
@@ -222,14 +282,17 @@ def cross_post_bluesky(text: str):
             warn("BLUESKY_SKIPPED: only one of BLUESKY_HANDLE and BLUESKY_APP_PASSWORD is set")
         else:
             print("BLUESKY_SKIPPED: BLUESKY_HANDLE / BLUESKY_APP_PASSWORD secrets not set")
-        return
+        return None
+    created = {}
     try:
-        teaser = bluesky.build_bluesky_text(text)
-        url = bluesky.post_to_bluesky(handle, password, teaser)
+        teaser = teaser or bluesky.build_bluesky_text(text)
+        url = bluesky.post_to_bluesky(handle, password, teaser, on_created=created.update)
         print(f"BLUESKY_POSTED_OK {url}")
+        return created or {"url": url}
     except Exception as e:  # non-fatal
         msg = str(e).replace(password, "***")
         warn(f"BLUESKY_ERROR (non-fatal): {type(e).__name__}: {msg}")
+        return None
 
 
 def main(argv=None):
@@ -239,6 +302,11 @@ def main(argv=None):
 
     history = load_history()
     seen = {normalize_url(u) for u in history}
+    try:
+        mapping = load_mapping()
+    except (ValueError, RuntimeError, OSError) as e:
+        warn(f"Could not read post_messages.json; leaving it unchanged ({type(e).__name__})")
+        mapping = None
     if not args.dry_run and not os.environ.get("TELEGRAM_BOT_TOKEN", "").strip():
         raise RuntimeError("TELEGRAM_BOT_TOKEN is not set")
 
@@ -257,20 +325,43 @@ def main(argv=None):
             if not picked:
                 continue
             repo_url, name, stars, desc = picked
-            text = build_telegram_text(repo_url, name, stars, desc)
+            details = repo_details(repo)
+            text = build_telegram_text(repo_url, name, stars, desc, details)
             # Build both versions before publishing so formatting errors cannot split a post.
-            teaser = bluesky.build_bluesky_text(text)
+            teaser = build_bluesky_announcement(repo_url, name, stars, desc)
             if args.dry_run:
                 print("DRY RUN - nothing will be published\n")
                 print(text)
+                print("\n--- Buttons ---")
+                print(json.dumps(announcement_markup(repo_url), ensure_ascii=False))
                 print("\n--- Bluesky ---\n")
                 print(teaser)
                 return
-            msg_id = send_telegram(text)
+            msg_id = send_telegram(text, repo_url)
             history.append(repo_url)
             save_history(history)
             print(f"Posted {name} as message_id={msg_id}")
-            cross_post_bluesky(text)
+            key = normalize_url(repo_url)
+            if mapping is not None:
+                mapping[key] = {
+                    "repo_url": repo_url,
+                    "name": name,
+                    "description": desc,
+                    **details,
+                    "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+                    "telegram": {"message_id": msg_id, "url": f"https://t.me/AIAutomationPlaybook/{msg_id}"},
+                }
+                try:
+                    save_mapping(mapping)
+                except OSError as e:
+                    warn(f"Could not save Telegram message mapping ({type(e).__name__})")
+            bs = cross_post_bluesky(text, teaser)
+            if bs and mapping is not None:
+                mapping[key]["bluesky"] = bs
+                try:
+                    save_mapping(mapping)
+                except OSError as e:
+                    warn(f"Could not save Bluesky message mapping ({type(e).__name__})")
             return
 
     if not successful_searches:
