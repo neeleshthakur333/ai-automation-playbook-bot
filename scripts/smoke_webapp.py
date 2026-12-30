@@ -21,10 +21,12 @@ Usage:
   (the --server form uses skills/webapp-testing/scripts/with_server.py)
 """
 import argparse
+import importlib.util
 import base64
 import json
 import os
 import shutil
+import signal
 import socket
 import struct
 import subprocess
@@ -170,7 +172,7 @@ def run_cdp(url, out, wait_ms, timeout_ms):
     proc = subprocess.Popen([
         chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
         f"--user-data-dir={profile}", f"--remote-debugging-port={port}", "--window-size=1440,960", "about:blank",
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=(os.name == "posix"))
     ws = None
     try:
         target = None
@@ -248,14 +250,22 @@ def run_cdp(url, out, wait_ms, timeout_ms):
                 logs.append(f"[requestfailed] {prm.get('errorText')}")
         return result, logs
     finally:
-        if ws:
-            ws.close()
-        proc.terminate()
         try:
-            proc.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-        shutil.rmtree(profile, ignore_errors=True)
+            if ws:
+                ws.close()
+        finally:
+            try:
+                helper = load_server_helper()
+                helper.stop_server(proc)
+            finally:
+                shutil.rmtree(profile, ignore_errors=True)
+
+
+def load_server_helper():
+    spec = importlib.util.spec_from_file_location("with_server", WITH_SERVER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def smoke(url, out, wait_ms, timeout_ms):
@@ -282,6 +292,30 @@ def smoke(url, out, wait_ms, timeout_ms):
     return result
 
 
+def run_with_server(cmd):
+    """Run the server helper and forward termination so it stops its servers."""
+    child = subprocess.Popen(cmd)
+
+    def forward(signum, frame):
+        if child.poll() is None:
+            child.send_signal(signum)
+
+    previous = None
+    try:
+        if os.name == "posix":
+            previous = signal.signal(signal.SIGTERM, forward)
+        try:
+            return child.wait()
+        except KeyboardInterrupt:
+            # Preserve subprocess.call behavior on Ctrl+C.
+            child.kill()
+            child.wait()
+            raise
+    finally:
+        if previous is not None:
+            signal.signal(signal.SIGTERM, previous)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--url", required=True)
@@ -305,11 +339,18 @@ def main(argv=None):
                "--wait-ms", str(args.wait_ms), "--timeout-ms", str(args.timeout_ms), "--inside-server"]
         if args.allow_remote:
             cmd.append("--allow-remote")
-        return subprocess.call(cmd)
+        return run_with_server(cmd)
     result = smoke(args.url, Path(args.out), args.wait_ms, args.timeout_ms)
     print(json.dumps(result, indent=2))
     return 0 if result["ok"] else 2
 
 
 if __name__ == "__main__":
+    if os.name == "posix":
+
+        def terminate(signum, frame):
+            raise SystemExit(128 + signum)
+
+        # The outer wrapper forwards SIGTERM to its helper instead of exiting.
+        signal.signal(signal.SIGTERM, terminate)
     sys.exit(main())

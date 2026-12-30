@@ -19,6 +19,9 @@ import socket
 import time
 import sys
 import argparse
+import threading
+import os
+import signal
 
 def is_server_ready(port, timeout=30):
     """Wait for server to be ready by polling the port."""
@@ -30,6 +33,114 @@ def is_server_ready(port, timeout=30):
         except (socket.error, ConnectionRefusedError):
             time.sleep(0.5)
     return False
+
+
+def group_alive(pgid):
+    """Return True while any non-zombie process remains in the process group."""
+    try:
+        os.killpg(pgid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        pass
+    # Orphaned children may remain as zombies if the init process does not reap them.
+    if os.path.isdir("/proc"):
+        alive = False
+        inspected = False
+        try:
+            for entry in os.listdir("/proc"):
+                if not entry.isdigit():
+                    continue
+                try:
+                    with open(f"/proc/{entry}/stat", "r") as fh:
+                        stat = fh.read()
+                    fields = stat[stat.rfind(")") + 2:].split()
+                    state, group = fields[0], int(fields[2])
+                    inspected = True
+                    if group == pgid and state not in ("Z", "X"):
+                        alive = True
+                        break
+                except (OSError, ValueError, IndexError):
+                    continue
+        except OSError:
+            return True
+        if inspected:
+            return alive
+    return True
+
+
+def stop_server(process, timeout=5):
+    """Stop the shell and every server process it started in its session."""
+    try:
+        if os.name != "posix":
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            return
+
+        pgid = process.pid  # start_new_session=True makes the child the group leader
+
+        def send(sig):
+            try:
+                os.killpg(pgid, sig)
+            except ProcessLookupError:
+                pass
+
+        def wait_for_group(limit):
+            deadline = time.monotonic() + limit
+            while True:
+                process.poll()  # Reap the shell so it does not keep the group alive.
+                if not group_alive(pgid):
+                    return True
+                if time.monotonic() >= deadline:
+                    return False
+                time.sleep(0.05)
+
+        send(signal.SIGTERM)
+        if not wait_for_group(timeout):
+            send(signal.SIGKILL)
+            wait_for_group(timeout)
+        process.wait()
+    finally:
+        for pipe in (process.stdout, process.stderr):
+            if pipe is not None:
+                pipe.close()
+
+
+class Terminated(SystemExit):
+    def __init__(self, signum):
+        super().__init__(128 + signum)
+        self.signum = signum
+
+
+def handle_sigterm(signum, frame):
+    # Convert termination into a normal exit so the finally block cleans up.
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    raise Terminated(signum)
+
+
+def run_command(command):
+    with subprocess.Popen(command) as process:
+        try:
+            return process.wait()
+        except Terminated as exc:
+            # Give the command a chance to close its browser and other resources.
+            if process.poll() is None:
+                process.send_signal(exc.signum)
+                try:
+                    process.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            raise
+        except BaseException:
+            process.kill()
+            process.wait()
+            raise
 
 
 def main():
@@ -70,7 +181,8 @@ def main():
                 server['cmd'],
                 shell=True,
                 stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE
+                stderr=subprocess.PIPE,
+                start_new_session=(os.name == "posix")
             )
             server_processes.append(process)
 
@@ -85,22 +197,25 @@ def main():
 
         # Run the command
         print(f"Running: {' '.join(args.command)}\n")
-        result = subprocess.run(args.command)
-        sys.exit(result.returncode)
+        sys.exit(run_command(args.command))
 
     finally:
+        # Do not let a termination signal interrupt cleanup halfway through.
+        previous = None
+        if os.name == "posix" and threading.current_thread() is threading.main_thread():
+            if signal.getsignal(signal.SIGTERM) is handle_sigterm:
+                previous = signal.signal(signal.SIGTERM, signal.SIG_IGN)
         # Clean up all servers
         print(f"\nStopping {len(server_processes)} server(s)...")
         for i, process in enumerate(server_processes):
-            try:
-                process.terminate()
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
+            stop_server(process)
             print(f"Server {i+1} stopped")
         print("All servers stopped")
+        if previous is not None:
+            signal.signal(signal.SIGTERM, previous)
 
 
 if __name__ == '__main__':
+    if os.name == "posix":
+        signal.signal(signal.SIGTERM, handle_sigterm)
     main()

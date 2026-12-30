@@ -123,7 +123,7 @@ def run_engine(topic, x_posts=None, days=30, timeout=180):
         ]
         env = engine_env(tmp)
         if x_posts:
-            cmd += ["--x-posts", str(x_posts)]
+            cmd += ["--x-posts", os.path.abspath(x_posts)]
             env["LAST30DAYS_X_HOST_LANE"] = "1"
         try:
             proc = subprocess.run(cmd, cwd=tmp, env=env, capture_output=True, text=True, timeout=timeout)
@@ -266,7 +266,7 @@ def main(argv=None):
     if args.x_posts:
         try:
             topic, posts = load_x_envelope(args.x_posts)
-            x_posts_path = args.x_posts
+            x_posts_path = os.path.abspath(args.x_posts)
             sources["x"] = {"status": "ok", "count": len(posts), "via": "host envelope"}
         except (OSError, ValueError) as e:
             sources["x"] = {"status": "error", "error": str(e)}

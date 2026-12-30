@@ -213,6 +213,8 @@ def check(draft, repos_hint=None, evidence_paths=None, fetch=gh_get, known_repos
             data, err = fetch(f"/repos/{full}")
         if data is None:
             report["claims"].append({"claim": f"repo {full} exists and is public", "status": "unverified", "source": f"https://api.github.com/repos/{full}", "detail": err})
+        elif data.get("private") or data.get("visibility") in ("private", "internal"):
+            report["claims"].append({"claim": f"repo {full} exists and is public", "status": "unverified", "source": f"https://api.github.com/repos/{full}", "detail": "repository is not public"})
         else:
             meta[full] = data
             status = "verified" if not data.get("archived") else "unverified"
