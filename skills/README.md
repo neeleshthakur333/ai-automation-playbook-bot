@@ -13,5 +13,10 @@ Third-party skills wired into the AI Automation Playbook loop. See [`../PIPELINE
 | last30days | [`last30days/`](./last30days/SKILL.md) | 1. Discovery (free sources only) | MIT ([LICENSE](./last30days/LICENSE)) | mvanhorn/last30days-skill @ 9e8da8e |
 | webapp-testing | [`webapp-testing/`](./webapp-testing/SKILL.md) | 4. Build and end-to-end test | Apache-2.0 ([LICENSE.txt](./webapp-testing/LICENSE.txt)) | anthropics/skills @ 719bc4d |
 | content-research-and-sourcing | [`content-research-and-sourcing/`](./content-research-and-sourcing/SKILL.md) | 5. Quality gate claim check | MIT ([LICENSE](./content-research-and-sourcing/LICENSE)) | social-media-skills/skills @ f28cef2 |
+| social | [`social/`](./social/SKILL.md) | 5. Social posts, comment replies and organic commenting | MIT ([LICENSE](./social/LICENSE)) | coreyhaines31/marketingskills @ 47035bb |
+| community-marketing | [`community-marketing/`](./community-marketing/SKILL.md) | 5. Growing and moderating the Telegram community | MIT ([LICENSE](./community-marketing/LICENSE)) | coreyhaines31/marketingskills @ 47035bb |
+| image | [`image/`](./image/SKILL.md) | 5. Annotated screenshots, social graphics and thumbnails | MIT ([LICENSE](./image/LICENSE)) | coreyhaines31/marketingskills @ 47035bb |
+| technical-video-script | [`technical-video-script/`](./technical-video-script/SKILL.md) | 5. YouTube episode scripts | MIT ([LICENSE](./technical-video-script/LICENSE)) | samber/developer-relations-skills @ 2b1c9c9 |
+| systematic-debugging | [`systematic-debugging/`](./systematic-debugging/SKILL.md) | 4. Diagnosing failed installs and end-to-end tests | MIT ([LICENSE](./systematic-debugging/LICENSE)) | obra/superpowers @ 522986d |
 
 The last30days demo media in `assets/` was left out to keep the repo small; nothing else was changed.
