@@ -236,5 +236,49 @@
       "cid": "bafyreie5i3smj7vgzewuffpdotg4hauxc7kkpv3buaitunvrmygrj3omza",
       "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5xzrvndsx2b"
     }
+  },
+  "github.com/deusdata/codebase-memory-mcp": {
+    "repo_url": "https://github.com/DeusData/codebase-memory-mcp",
+    "name": "DeusData/codebase-memory-mcp",
+    "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.",
+    "language": "C",
+    "license": "MIT",
+    "posted_at": "2026-12-31T21:36:29.802194Z",
+    "telegram": {
+      "message_id": 30,
+      "url": "https://t.me/AIAutomationPlaybook/30",
+      "content": {
+        "text": "📦 DeusData/codebase-memory-mcp\n\nLocal code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.\n\n⭐ 50,524 stars · 💻 C · 📄 MIT\n\n🔗 github.com/DeusData/codebase-memory-mcp\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
+        "entities": [
+          {
+            "offset": 3,
+            "length": 28,
+            "type": "bold"
+          },
+          {
+            "offset": 262,
+            "length": 39,
+            "type": "text_link",
+            "url": "https://github.com/DeusData/codebase-memory-mcp"
+          },
+          {
+            "offset": 357,
+            "length": 13,
+            "type": "hashtag"
+          },
+          {
+            "offset": 371,
+            "length": 11,
+            "type": "hashtag"
+          }
+        ],
+        "kind": "text"
+      }
+    },
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5ynckxy2s2l",
+      "cid": "bafyreih7m32jw6eb552iv62crbu4nbivxwxe5mybu5bbwmkuermn5ipejm",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5ynckxy2s2l"
+    }
   }
 }

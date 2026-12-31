@@ -1,6 +1,6 @@
 # AI Automation Playbook channel index
 
-Posts 1–29 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Start with a tool's announcement, then read its review for the setup steps and test results.
+Posts 1–30 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Start with a tool's announcement, then read its review for the setup steps and test results.
 
 | ID | Type | Tool | Linked IDs |
 |---|---|---|---|
@@ -33,6 +33,7 @@ Posts 1–29 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Star
 | [27](https://t.me/AIAutomationPlaybook/27) | Review text | [OpenSpans](https://github.com/openspans/openspans) | [26](https://t.me/AIAutomationPlaybook/26) |
 | [28](https://t.me/AIAutomationPlaybook/28) | Announcement | [Paca](https://github.com/Paca-AI/paca) | — |
 | [29](https://t.me/AIAutomationPlaybook/29) | Announcement | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | — |
+| [30](https://t.me/AIAutomationPlaybook/30) | Announcement | [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | — |
 
 ## Setup steps in reviews
 
