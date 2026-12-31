@@ -660,7 +660,11 @@ def matches(r, only):
 
 
 def run(args, env=None, root=ROOT):
-    env = os.environ if env is None else env
+    if env is None:
+        env = dict(os.environ)
+        key_file = os.path.expanduser("~/.config/aapb/devto_api_key")
+        if not env.get("DEVTO_API_KEY") and os.path.exists(key_file):
+            env["DEVTO_API_KEY"] = open(key_file).read().strip()
     reviews = load_reviews(root, args.input, args.review)
     reviews = [r for r in reviews if matches(r, args.only)]
     if not reviews:
