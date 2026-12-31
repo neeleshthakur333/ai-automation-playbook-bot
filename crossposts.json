@@ -1,3 +1,13 @@
 {
-  "articles": {}
+  "articles": {
+    "github.com/openspans/openspans": {
+      "devto": {
+        "id": "5424899",
+        "url": "https://dev.to/aiautoplaybook/openspans-hands-on-review-and-setup-4j74",
+        "status": "published",
+        "recorded_at": "2026-12-31T13:52:50+00:00",
+        "canonical_url": "https://t.me/AIAutomationPlaybook/27"
+      }
+    }
+  }
 }
