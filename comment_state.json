@@ -1,7 +1,11 @@
 {
   "version": 1,
-  "last_update_id": 529195475,
-  "threads": {},
+  "last_update_id": 529195476,
+  "threads": {
+    "-1005608684367:23": 25
+  },
   "comments": {},
-  "channel_posts": {}
+  "channel_posts": {
+    "25": "📦 microsoft/waza\n\nCLI for testing and evaluating AI agent workflows, custom agents, and skills with repeatable scenarios, graders, evidence, and CI integration.\n\n⭐ 1,572 stars · 💻 Go · 📄 MIT\n\n🔗 github.com/microsoft/waza\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource"
+  }
 }
