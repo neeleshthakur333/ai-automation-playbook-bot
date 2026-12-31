@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:26:57Z",
+  "generated_at": "2026-12-31T15:47:05Z",
   "sources": {
     "x": {
       "status": "skipped",
@@ -80,6 +80,18 @@
       ]
     },
     {
+      "title": "Show HN: Realdetector MCP – Reality check and injection firewall for AI agents",
+      "url": "https://realdetector.ai/agents",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31",
+      "score": 3,
+      "github_repos": [
+        "https://github.com/jommas/realdetector-mcp"
+      ]
+    },
+    {
       "title": "Show HN: Open-source guardrails for AI coding agents",
       "url": "https://github.com/sigmashakeinc/sigmashake",
       "sources": [
@@ -98,7 +110,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-23",
-      "score": 2761,
+      "score": 2762,
       "github_repos": []
     },
     {
@@ -138,17 +150,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-28",
-      "score": 5,
-      "github_repos": []
-    },
-    {
-      "title": "Developers build an open-source OS that runs AI agents inside an Nvidia GPU",
-      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/developers-build-an-open-source-os-that-runs-ai-agents-inside-an-nvidia-gpu-gcpu-ditches-cpu-round-trips-to-run-bash-git-and-python-in-vram-claims-sandboxes-130x-faster-than-on-a-cpu",
-      "sources": [
-        "hackernews"
-      ],
-      "published_at": "2026-12-18",
-      "score": 3,
+      "score": 7,
       "github_repos": []
     }
   ]
