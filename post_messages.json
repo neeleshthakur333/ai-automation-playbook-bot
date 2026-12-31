@@ -175,5 +175,22 @@
       "cid": "bafyreid36cox2w45cdng45djflcmdxnsqqcljjmfxqqp3vj6t6wuosoyom",
       "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5wh6njmca2q"
     }
+  },
+  "github.com/paca-ai/paca": {
+    "repo_url": "https://github.com/Paca-AI/paca",
+    "name": "Paca-AI/paca",
+    "description": "Non-profit, community-owned and free forever: an AI-native, open-source alternative to Jira, Trello, ClickUp & Monday, where humans and AI agents work as equals on the same Scrum board. Self-hosted, fully customizable via plugins.",
+    "language": "Go",
+    "license": "Apache-2.0",
+    "posted_at": "2026-12-31T07:27:00.401478Z",
+    "telegram": {
+      "message_id": 28,
+      "url": "https://t.me/AIAutomationPlaybook/28"
+    },
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5x5tklc7l2b",
+      "cid": "bafyreid7fzbsajuo7cfjtniuuja7iwocadkxquhmqwytwmom7eegf4aity",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5x5tklc7l2b"
+    }
   }
 }

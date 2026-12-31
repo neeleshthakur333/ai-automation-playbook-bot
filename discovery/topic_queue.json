@@ -1,10 +1,9 @@
 {
-  "generated_at": "2026-12-31T02:24:46Z",
+  "generated_at": "2026-12-31T07:26:57Z",
   "sources": {
     "x": {
-      "status": "ok",
-      "count": 50,
-      "via": "host envelope"
+      "status": "skipped",
+      "note": "no host X envelope supplied; X needs the Playbook bot's free X tools"
     },
     "last30days:hackernews": {
       "status": "ok",
@@ -63,7 +62,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-30",
-      "score": 4,
+      "score": 5,
       "github_repos": [
         "https://github.com/Fincept-Corporation/FinceptTerminal"
       ]
