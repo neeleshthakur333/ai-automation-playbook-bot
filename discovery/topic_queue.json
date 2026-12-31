@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-30T12:24:45Z",
+  "generated_at": "2026-12-31T02:24:46Z",
   "sources": {
     "x": {
-      "status": "skipped",
-      "note": "no host X envelope supplied; X needs the Playbook bot's free X tools"
+      "status": "ok",
+      "count": 50,
+      "via": "host envelope"
     },
     "last30days:hackernews": {
       "status": "ok",
@@ -98,7 +99,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-23",
-      "score": 2760,
+      "score": 2761,
       "github_repos": []
     },
     {
@@ -108,7 +109,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-24",
-      "score": 2047,
+      "score": 2048,
       "github_repos": []
     },
     {
@@ -128,7 +129,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-26",
-      "score": 1683,
+      "score": 1684,
       "github_repos": []
     },
     {
@@ -138,7 +139,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-28",
-      "score": 4,
+      "score": 5,
       "github_repos": []
     },
     {
