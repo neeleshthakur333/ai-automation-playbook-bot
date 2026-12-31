@@ -22,6 +22,9 @@ import urllib.request
 from pathlib import Path
 
 import bluesky
+import channel_index as ci
+
+LAST_TELEGRAM = {}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
 import claim_check  # Stage 5 quality gate (content-research-and-sourcing)
@@ -276,6 +279,8 @@ def send_telegram(text: str, repo_url: str = ""):
             detail = str(data.get("description") if isinstance(data, dict) else "invalid response").replace(token, "***")
             raise RuntimeError(f"Telegram API error: {detail}")
         result = data.get("result") or {}
+        LAST_TELEGRAM.clear()
+        LAST_TELEGRAM.update(result)
         return result.get("message_id")
     raise RuntimeError("Telegram request failed")
 
@@ -360,6 +365,88 @@ def quality_gate(text, teaser, repo_url, repo=None):
     return text, teaser
 
 
+DUPLICATE_FILES = ("posted_urls.json", "post_messages.json", "tested_repos.json", "published_reviews.json")
+
+
+def duplicates_from(name, content):
+    if name == ci.INDEX:
+        return ci.index_keys(content)
+    if name == "post_messages.json":
+        data = json.loads(content)
+        if not isinstance(data, dict) or not all(isinstance(v, dict) for v in data.values()):
+            raise RuntimeError("post_messages.json must be a JSON object")
+        return ci.history_keys(name, data)
+    return ci.history_keys(name, json.loads(content))
+
+
+def duplicate_history(root):
+    seen = set()
+    for name in (*DUPLICATE_FILES, ci.INDEX):
+        path = Path(root) / name
+        if not path.exists():
+            if name == "posted_urls.json":
+                raise RuntimeError("posted_urls.json is missing; refusing to post without history")
+            continue
+        try:
+            seen.update(duplicates_from(name, path.read_text(encoding="utf-8")))
+        except (ValueError, RuntimeError, OSError) as e:
+            if name == "post_messages.json":
+                # Compatibility with older damaged mapping files; Actions fails closed below.
+                if os.environ.get("AAPB_REFRESH_HISTORY") == "true":
+                    raise RuntimeError("post_messages.json is unreadable; refusing to risk a duplicate") from None
+                continue
+            raise RuntimeError(f"Could not read {name}; refusing to risk a duplicate ({type(e).__name__})") from None
+    return seen
+
+
+def remote_duplicates():
+    """Read current main so a review published during this run is not announced again."""
+    repo = os.environ.get("GITHUB_REPOSITORY") or "neeleshthakur333/ai-automation-playbook-bot"
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    headers = {"Accept": "application/vnd.github.raw+json", "User-Agent": "AIAutomationPlaybook/1.0"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    seen = set()
+    for name in (*DUPLICATE_FILES, ci.INDEX):
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/contents/{name}?ref=main", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                content = resp.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"Could not check remote {name} (HTTP {e.code}); nothing was posted") from None
+        seen.update(duplicates_from(name, content))
+    return seen
+
+
+def ensure_announcement_link(text, repo_url):
+    """Require an explicit clickable repository link, separate from plain description text."""
+    pattern = r'<a\s+href="([^"]+)"[^>]*>.*?</a>'
+    for m in re.finditer(pattern, text, flags=re.I | re.S):
+        if ci.key_for(html.unescape(m.group(1))) == ci.key_for(repo_url):
+            return text
+    link = '🔗 <a href="' + html.escape(repo_url, quote=True) + '">' + html.escape(repo_url.removeprefix("https://")) + '</a>'
+    parts = text.split("\n\n")
+    pos = len(parts)
+    for i, part in enumerate(parts):
+        if part.startswith("💬 ") or re.fullmatch(r"(?:#\w+\s*)+", part):
+            pos = i
+            break
+    parts.insert(pos, link)
+    return "\n\n".join(parts)
+
+
+def record_index(repo_url, name, msg_id):
+    if not msg_id:
+        raise RuntimeError("Telegram did not return a message id; channel index was not updated")
+    path = HIST_FILE.parent / ci.INDEX
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    updated = ci.add_posts(text, ci.announcement_entries(repo_url, name, msg_id))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(updated, encoding="utf-8")
+    tmp.replace(path)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="Preview the next post without publishing or saving history")
@@ -372,6 +459,9 @@ def main(argv=None):
     except (ValueError, RuntimeError, OSError) as e:
         warn(f"Could not read post_messages.json; leaving it unchanged ({type(e).__name__})")
         mapping = None
+    seen.update(duplicate_history(HIST_FILE.parent))
+    if os.environ.get("AAPB_REFRESH_HISTORY") == "true" and not args.dry_run:
+        seen.update(remote_duplicates())
     if not args.dry_run and not os.environ.get("TELEGRAM_BOT_TOKEN", "").strip():
         raise RuntimeError("TELEGRAM_BOT_TOKEN is not set")
 
@@ -398,17 +488,33 @@ def main(argv=None):
             if gate is None:
                 continue
             text, teaser = gate
+            text = ensure_announcement_link(text, repo_url)
+            # Leave room for the review link that will be added after the hands-on test.
+            if ci.u16(bluesky.html_to_text(text)) > 3900:
+                warn(f"Announcement for {repo_url} leaves insufficient room for a review link; skipping")
+                continue
             if args.dry_run:
                 print("DRY RUN - nothing will be published\n")
                 print(text)
                 print("\n--- Bluesky ---\n")
                 print(teaser)
                 return
+            if os.environ.get("AAPB_REFRESH_HISTORY") == "true":
+                latest = remote_duplicates()
+                if ci.key_for(repo_url) in latest:
+                    seen.update(latest)
+                    print(f"SKIP_DUPLICATE: {repo_url}")
+                    continue
+            LAST_TELEGRAM.clear()
             msg_id = send_telegram(text, repo_url)
             history.append(repo_url)
             save_history(history)
             print(f"Posted {name} as message_id={msg_id}")
             key = normalize_url(repo_url)
+            try:
+                record_index(repo_url, name, msg_id)
+            except (OSError, RuntimeError, ValueError) as e:
+                warn(f"Announcement published; channel index update failed ({type(e).__name__}: {e})")
             if mapping is not None:
                 mapping[key] = {
                     "repo_url": repo_url,
@@ -416,7 +522,15 @@ def main(argv=None):
                     "description": desc,
                     **details,
                     "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
-                    "telegram": {"message_id": msg_id, "url": f"https://t.me/AIAutomationPlaybook/{msg_id}"},
+                    "telegram": {
+                        "message_id": msg_id,
+                        "url": f"https://t.me/AIAutomationPlaybook/{msg_id}",
+                        "content": (
+                            {"text": LAST_TELEGRAM["text"], "entities": LAST_TELEGRAM.get("entities", []), "kind": "text"}
+                            if msg_id and LAST_TELEGRAM.get("message_id") == msg_id and isinstance(LAST_TELEGRAM.get("text"), str)
+                            else ci.from_html(text)
+                        ),
+                    },
                 }
                 try:
                     save_mapping(mapping)

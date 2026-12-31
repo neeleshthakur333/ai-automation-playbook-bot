@@ -151,7 +151,7 @@ def build_facets(text: str):
     return facets
 
 
-def create_post(handle: str, app_password: str, text: str, reply=None, image=None, alt="") -> dict:
+def create_post(handle: str, app_password: str, text: str, reply=None, image=None, alt="", facets=None) -> dict:
     """Create a Bluesky post and return uri, cid and public url."""
     if len(graphemes(text)) > HARD_GRAPHEMES or len(text.encode("utf-8")) > HARD_BYTES:
         raise ValueError("Bluesky post exceeds 300 graphemes or 3000 UTF-8 bytes")
@@ -161,7 +161,7 @@ def create_post(handle: str, app_password: str, text: str, reply=None, image=Non
     record = {
         "$type": "app.bsky.feed.post",
         "text": text,
-        "facets": build_facets(text),
+        "facets": build_facets(text) if facets is None else facets,
         "langs": ["en"],
         "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
     }

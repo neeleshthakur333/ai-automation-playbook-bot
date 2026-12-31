@@ -43,7 +43,7 @@ Settings enforced by the script:
 
 Playbook bot, in its daily routine:
 
-1. `git pull` the repo and read `discovery/topic_queue.json`. Prefer its `github_repos` entries that are not in `posted_urls.json` or `/workspace/telegram-ai-channel/tested_repos.json`.
+1. `git pull` the repo and read `discovery/topic_queue.json`. Prefer its `github_repos` entries that are not in `posted_urls.json`, `post_messages.json`, `tested_repos.json`, `published_reviews.json` or `/workspace/telegram-ai-channel/tested_repos.json`.
 2. X/Twitter: GitHub Actions has no free X source. If the bot session has Grok Bot's free built-in X tools (namespace `x`), fetch posts as described in `skills/last30days/references/grok-bot-x.md`, save the `last30days-x-posts/1` envelope to a file, and run `python3 scripts/discover_topics.py --x-posts <file>`. Never use browser cookies or a paid X API.
 3. If Reddit shows `unreachable` (Reddit blocks some networks with 403/429), continue with Hacker News, X and `posted_urls.json`. Do not try to log in to Reddit.
 
@@ -89,6 +89,16 @@ python3 scripts/claim_check.py --draft telegram-review.txt --repo <url> --eviden
 - Exit 2: blocked. Fix the claim from the evidence, or remove/soften the sentence, then run the check again. If it still fails, do not publish; note it in chat.
 - Measured numbers (timings, test counts, sizes) must appear in the evidence files, allowing rounding and unit conversion. Keep raw logs so true numbers are not blocked.
 - Then apply `human-writing`, publish to Telegram and Bluesky, update `tested_repos.json`, append the YouTube script segment, and continue with the next run.
+
+## Publishing organised posts
+
+- **Announcements:** `auto_post.py` puts the clickable GitHub link in the message and uses no inline keyboard, so comments remain available. It checks `posted_urls.json`, `post_messages.json`, `tested_repos.json`, `published_reviews.json` and `docs/CHANNEL_INDEX.md` before posting, and refreshes these from GitHub during Actions runs. A repo with an existing announcement or review is skipped.
+- **Hands-on reviews:** publish with `post.py <review-publish.json> --review`. The JSON must include `setup`, a non-empty list of short real steps from the test, alongside `name`, `repo`, `photo`, `test` and `verdict`. See `THREADING.md` for the complete JSON. Include the setup steps in the claim check and apply human-writing to them.
+- After a review is sent, the helper automatically links the screenshot, review and original announcement, and edits the original announcement to add the review link. Do not edit or repost existing channel messages manually.
+- Both publishers update `docs/CHANNEL_INDEX.md`. Actions merges concurrent history and index changes before pushing; the local review publisher uses GitHub SHA retries and mirrors the index to `/workspace/telegram-ai-channel/CHANNEL_INDEX.md`.
+- If linking or indexing reports an error, rerun the same review command to finish the remaining steps. Do not create a new post.
+
+- **Author tags:** daily review JSON may include verified `author_bluesky` and `author_x` fields. The review publisher otherwise looks for confirmed accounts linked by the GitHub owner or project. It adds a real Bluesky mention and saves X text to `/workspace/tool-tests/<slug>/x-post.txt` without posting to X. Never supply a guessed account. See `THREADING.md`.
 
 ## Credit-saver
 

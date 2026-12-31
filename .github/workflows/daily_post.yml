@@ -80,6 +80,7 @@ jobs:
           # Optional: when both are set, each post is cross-posted to Bluesky.
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          AAPB_REFRESH_HISTORY: 'true'
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
@@ -98,27 +99,13 @@ jobs:
       - name: Save posted history
         # Preserve history even if a later step fails after Telegram accepted a post.
         if: ${{ always() && steps.checkout.outcome == 'success' }}
+        env:
+          AAPB_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add posted_urls.json posted_slots.json
-          if [ -f post_messages.json ]; then git add post_messages.json; fi
-          if [ -f discovery/topic_queue.json ]; then git add discovery/topic_queue.json; fi
-          if git diff --staged --quiet; then
-            echo "post history unchanged"
+          if [ "$AAPB_DRY_RUN" = "true" ]; then
+            echo "Dry run; post history unchanged"
             exit 0
           fi
-          git commit -m "Update posted_urls.json [skip ci]"
-          for attempt in 1 2 3; do
-            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
-              exit 0
-            fi
-            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
-              git rebase --abort
-              echo "History rebase conflict; manual recovery is required" >&2
-              exit 1
-            fi
-            echo "Saving history failed (attempt $attempt of 3)" >&2
-            sleep $((attempt * 3))
-          done
-          exit 1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 channel_index.py --persist --branch "$GITHUB_REF_NAME"

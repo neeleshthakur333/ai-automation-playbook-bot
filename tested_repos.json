@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Webxtract",
+    "repo": "https://github.com/taehnkim/webxtract",
+    "tested": true,
+    "published": true,
+    "status": "tested_and_published",
+    "date": "2026-12-27",
+    "posts": {
+      "telegram_photo": "https://t.me/AIAutomationPlaybook/16",
+      "telegram_review": "https://t.me/AIAutomationPlaybook/17",
+      "bluesky": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5p3p27ds72g"
+    }
+  },
+  {
+    "name": "MobileRun (formerly DroidRun)",
+    "repo": "https://github.com/droidrun/mobilerun",
+    "tested": true,
+    "published": true,
+    "status": "tested_and_published",
+    "date": "2026-12-27",
+    "posts": {
+      "telegram_photo": "https://t.me/AIAutomationPlaybook/12",
+      "telegram_review": "https://t.me/AIAutomationPlaybook/13",
+      "bluesky": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5n6gz4xcs2n"
+    }
+  },
+  {
+    "name": "Sim Studio",
+    "repo": "https://github.com/simstudioai/sim",
+    "tested": true,
+    "published": true,
+    "status": "tested_and_published",
+    "date": "2026-12-27",
+    "posts": {
+      "telegram_photo": "https://t.me/AIAutomationPlaybook/10",
+      "telegram_review": "https://t.me/AIAutomationPlaybook/11",
+      "bluesky": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5n5weea3o2c"
+    }
+  },
+  {
+    "name": "not-just-x",
+    "repo": "https://github.com/farrashaykar/not-just-x",
+    "tested": true,
+    "published": true,
+    "status": "tested_and_published",
+    "date": "2026-12-28",
+    "posts": {
+      "telegram_photo": "https://t.me/AIAutomationPlaybook/20",
+      "telegram_review": "https://t.me/AIAutomationPlaybook/21",
+      "bluesky": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5rmnuegvc2g"
+    }
+  },
+  {
+    "name": "OpenSpans",
+    "repo": "https://github.com/openspans/openspans",
+    "tested": true,
+    "published": true,
+    "status": "tested_and_published",
+    "date": "2026-12-30",
+    "posts": {
+      "telegram_photo": "https://t.me/AIAutomationPlaybook/26",
+      "telegram_review": "https://t.me/AIAutomationPlaybook/27",
+      "bluesky": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5wnapvtsf2b"
+    }
+  }
+]
