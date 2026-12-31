@@ -41,7 +41,7 @@ python3 /workspace/telegram-ai-channel/post.py /workspace/tool-tests/<slug>/revi
 
 Add \`--poll\` only when an additional reader poll is wanted. \`--no-bluesky\` skips Bluesky.
 
-The helper adds emojis, buttons and a comment prompt. It mentions reactions only if the channel has reactions enabled. It also updates \`tested_repos.json\` and copies the published review to the GitHub repo's \`published_reviews.json\`, giving the automatic comment responder context. Preserve any additional founder/test details by merging them into the existing entry in \`tested_repos.json\`, then append the YouTube script as before.
+The helper adds emojis, a clickable tool link in the text and a comment prompt. Channel posts must not use inline keyboards or other `reply_markup`, because Telegram hides the comment button on posts with an inline keyboard. It mentions reactions only if the channel has reactions enabled. It also updates \`tested_repos.json\` and copies the published review to the GitHub repo's \`published_reviews.json\`, giving the automatic comment responder context. Preserve any additional founder/test details by merging them into the existing entry in \`tested_repos.json\`, then append the YouTube script as before.
 
 ## Finding the original announcement
 

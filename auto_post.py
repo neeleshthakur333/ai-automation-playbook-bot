@@ -211,10 +211,6 @@ def build_telegram_text(repo_url, name, stars, desc, details=None):
     )
 
 
-def announcement_markup(repo_url):
-    return {"inline_keyboard": [[{"text": "🔗 GitHub repo", "url": repo_url}]]}
-
-
 def build_bluesky_announcement(repo_url, name, stars, desc):
     head = f"📦 {name} · ⭐ {stars:,}\n\n"
     tail = f"\n\n{repo_url}"
@@ -242,8 +238,15 @@ def send_telegram(text: str, repo_url: str = ""):
         "parse_mode": "HTML",
         "disable_web_page_preview": False,
     }
+    # Inline keyboards hide the comment button on channel posts. Use text links.
     if repo_url:
-        body["reply_markup"] = announcement_markup(repo_url)
+        link = f'<a href="{html.escape(repo_url, quote=True)}">'
+        if link not in text and repo_url not in html.unescape(text):
+            display = html.escape(repo_url.removeprefix("https://"))
+            text += f"\n\n🔗 {link}{display}</a>"
+            if len(bluesky.html_to_text(text).encode("utf-16-le")) // 2 > 4096:
+                raise RuntimeError("Telegram message exceeds 4096 characters")
+            body["text"] = text
     payload = json.dumps(body).encode("utf-8")
 
     for attempt in range(2):
@@ -398,8 +401,6 @@ def main(argv=None):
             if args.dry_run:
                 print("DRY RUN - nothing will be published\n")
                 print(text)
-                print("\n--- Buttons ---")
-                print(json.dumps(announcement_markup(repo_url), ensure_ascii=False))
                 print("\n--- Bluesky ---\n")
                 print(teaser)
                 return

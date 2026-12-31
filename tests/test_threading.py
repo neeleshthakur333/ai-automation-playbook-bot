@@ -35,7 +35,7 @@ class AnnouncementTests(unittest.TestCase):
         r.__enter__.return_value.read.return_value = json.dumps(data).encode()
         return r
 
-    def test_records_both_platforms_and_sends_button(self):
+    def test_records_both_platforms_and_sends_text_link(self):
         calls = []
         def fake(req, timeout=0):
             body = json.loads(req.data)
@@ -59,8 +59,26 @@ class AnnouncementTests(unittest.TestCase):
         m = json.loads((self.hist.parent / "post_messages.json").read_text())["github.com/owner/tool"]
         self.assertEqual(m["telegram"]["message_id"], 55)
         self.assertEqual(m["bluesky"]["cid"], "cid-abc")
-        self.assertEqual(calls[0][1]["reply_markup"]["inline_keyboard"][0][0]["url"], self.repo["html_url"])
+        self.assertNotIn("reply_markup", calls[0][1])
+        self.assertIn('<a href="https://github.com/owner/tool">github.com/owner/tool</a>', calls[0][1]["text"])
+        self.assertEqual(calls[0][1]["text"].count('href="https://github.com/owner/tool"'), 1)
+        self.assertIn("📦", calls[0][1]["text"])
         self.assertIn("Python", calls[0][1]["text"])
+
+    def test_telegram_adds_missing_link_without_keyboard(self):
+        with mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "test"}, clear=True), \
+             mock.patch("urllib.request.urlopen") as send:
+            def response():
+                return self.response({"ok": True, "result": {"message_id": 55}})
+            send.return_value = response()
+            url = "https://example.com/tool?a=1&b=2"
+            auto_post.send_telegram("📦 A tool", url)
+            body = json.loads(send.call_args.args[0].data)
+            self.assertNotIn("reply_markup", body)
+            self.assertEqual(body["text"], '📦 A tool\n\n🔗 <a href="https://example.com/tool?a=1&amp;b=2">example.com/tool?a=1&amp;b=2</a>')
+            send.return_value = response()
+            auto_post.send_telegram(body["text"], url)
+            self.assertEqual(json.loads(send.call_args.args[0].data)["text"], body["text"])
 
     def test_missing_mapping_is_compatible_and_bluesky_reply(self):
         with mock.patch.object(auto_post, "HIST_FILE", self.hist):
