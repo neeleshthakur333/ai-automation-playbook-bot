@@ -1,17 +1,19 @@
 {
   "version": 1,
-  "last_update_id": 529195479,
+  "last_update_id": 529195506,
   "threads": {
     "-1005608684367:23": 25,
     "-1005608684367:24": 26,
     "-1005608684367:25": 27,
-    "-1005608684367:26": 28
+    "-1005608684367:26": 28,
+    "-1005608684367:27": 29
   },
   "comments": {},
   "channel_posts": {
     "25": "📦 microsoft/waza\n\nCLI for testing and evaluating AI agent workflows, custom agents, and skills with repeatable scenarios, graders, evidence, and CI integration.\n\n⭐ 1,572 stars · 💻 Go · 📄 MIT\n\n🔗 github.com/microsoft/waza\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
     "26": "📸 OpenSpans 1.2.1: the same synthetic trace as received by an internal archive, a redacted external destination and monitoring, captured from our local test output.",
     "27": "🧪 OpenSpans: hands-on review\n\n🧩 What we tried\nOpenSpans is an Apache-2.0 Rust router that sends AI agent traces to different monitoring tools and can redact each copy separately. We found it through a Show HN post on Hacker News.\n\n🧪 Test results\n• Built v1.2.1 from source. All 543 of the project's tests passed, as did 36 checks in our local end-to-end test.\n• Sent 1,037 synthetic traces. The internal archive kept the originals, while the external copy replaced the test email, phone number, card number and fake API key with hashes.\n• Delivering 1,000 traces in batches of 100 took 0.391 s. Across 30 single-trace requests, the median delivery time was 22.76 ms.\n• When one destination returned errors, the other destinations still received the trace. The failed destination got it after recovering.\n\n⚠️ What didn't work\nRedaction left the fictional customer's name in the external copy. The monitoring copy dropped prompts but still included the user ID, because we hadn't enabled removal of user IDs on that route. According to the docs, traces waiting in memory can be lost if the router restarts unexpectedly. We used local destinations with synthetic data.\n\n💰 Cost and setup\n$0 in our test, with no external API key or account. The system had Rust 1.85.1, so we installed the required Rust 1.97 to build it; the project also publishes prebuilt binaries.\n\n⚖️ Founder review\nThe CEO, CTO, CFO and CMO review supports a free pilot for teams sending traces to several monitoring tools. Building a competing router scored low as an idea because the OpenTelemetry Collector already covers much of this work.\n\n📌 Verdict\nWorth trying if your agents send traces to more than one tool. Check each destination's output before sending real customer data.\n\n💬 Which data do you remove from agent traces before sending them to monitoring tools?\n\n#AIAutomation #HandsOnReview",
-    "28": "📦 Paca-AI/paca\n\nNon-profit, community-owned and free forever: an AI-native, open-source alternative to Jira, Trello, ClickUp & Monday, where humans and AI agents work as equals on the same Scrum board. Self-hosted, fully customizable via plugins.\n\n⭐ 2,252 stars · 💻 Go · 📄 Apache-2.0\n\n🔗 github.com/Paca-AI/paca\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource"
+    "28": "📦 Paca-AI/paca\n\nNon-profit, community-owned and free forever: an AI-native, open-source alternative to Jira, Trello, ClickUp & Monday, where humans and AI agents work as equals on the same Scrum board. Self-hosted, fully customizable via plugins.\n\n⭐ 2,252 stars · 💻 Go · 📄 Apache-2.0\n\n🔗 github.com/Paca-AI/paca\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
+    "29": "📦 kajisho5/ffmpeg-skill\n\nVideo editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.\n\n⭐ 19,636 stars · 💻 Rust\n\n🔗 github.com/kajisho5/ffmpeg-skill\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource"
   }
 }
