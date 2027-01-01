@@ -1,6 +1,6 @@
 # AI Automation Playbook channel index
 
-Posts 1–30 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Start with a tool's announcement, then read its review for the setup steps and test results.
+Posts 1–33 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Start with a tool's announcement, then read its review for the setup steps and test results.
 
 | ID | Type | Tool | Linked IDs |
 |---|---|---|---|
@@ -34,6 +34,8 @@ Posts 1–30 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Star
 | [28](https://t.me/AIAutomationPlaybook/28) | Announcement | [Paca](https://github.com/Paca-AI/paca) | — |
 | [29](https://t.me/AIAutomationPlaybook/29) | Announcement | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | — |
 | [30](https://t.me/AIAutomationPlaybook/30) | Announcement | [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | — |
+| [32](https://t.me/AIAutomationPlaybook/32) | Review photo | [SigmaShake](https://github.com/sigmashakeinc/sigmashake) | [33](https://t.me/AIAutomationPlaybook/33) |
+| [33](https://t.me/AIAutomationPlaybook/33) | Review text | [SigmaShake](https://github.com/sigmashakeinc/sigmashake) | [32](https://t.me/AIAutomationPlaybook/32) |
 
 ## Setup steps in reviews
 
@@ -45,5 +47,6 @@ Webxtract, not-just-x and OpenSpans had no separate announcement. Their reviews 
 - Webxtract: setup steps are in review [17](https://t.me/AIAutomationPlaybook/17).
 - not-just-x: setup steps are in review [21](https://t.me/AIAutomationPlaybook/21).
 - OpenSpans: setup steps are in review [27](https://t.me/AIAutomationPlaybook/27).
+- SigmaShake: setup steps are in review [33](https://t.me/AIAutomationPlaybook/33).
 
 No duplicate repository announcements were found among posts 1–28.
