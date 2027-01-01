@@ -63,5 +63,18 @@
       "telegram_review": "https://t.me/AIAutomationPlaybook/27",
       "bluesky": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5wnapvtsf2b"
     }
+  },
+  {
+    "name": "SigmaShake",
+    "repo": "https://github.com/sigmashakeinc/sigmashake",
+    "tested": true,
+    "published": true,
+    "status": "tested_and_published",
+    "date": "2026-12-31",
+    "posts": {
+      "telegram_photo": "https://t.me/AIAutomationPlaybook/32",
+      "telegram_review": "https://t.me/AIAutomationPlaybook/33",
+      "bluesky": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5z5rp5hos2c"
+    }
   }
 ]
