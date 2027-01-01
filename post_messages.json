@@ -378,5 +378,49 @@
       "cid": "bafyreigdgshj6r4m5p4tqfmeq2efueybvjufdmfrzcuglvninaczmpmmfa",
       "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n62sk47u3f2c"
     }
+  },
+  "github.com/bittersecurity/decepticon": {
+    "repo_url": "https://github.com/BitterSecurity/Decepticon",
+    "name": "BitterSecurity/Decepticon",
+    "description": "Autonomous Hacking Agent for Red Team",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "posted_at": "2027-01-01T23:50:22.848595Z",
+    "telegram": {
+      "message_id": 36,
+      "url": "https://t.me/AIAutomationPlaybook/36",
+      "content": {
+        "text": "📦 BitterSecurity/Decepticon\n\nAutonomous Hacking Agent for Red Team\n\n⭐ 34,190 stars · 💻 Python · 📄 Apache-2.0\n\n🔗 github.com/BitterSecurity/Decepticon\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
+        "entities": [
+          {
+            "offset": 3,
+            "length": 25,
+            "type": "bold"
+          },
+          {
+            "offset": 116,
+            "length": 36,
+            "type": "text_link",
+            "url": "https://github.com/BitterSecurity/Decepticon"
+          },
+          {
+            "offset": 208,
+            "length": 13,
+            "type": "hashtag"
+          },
+          {
+            "offset": 222,
+            "length": 11,
+            "type": "hashtag"
+          }
+        ],
+        "kind": "text"
+      }
+    },
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n63fauurip2o",
+      "cid": "bafyreihcqf2q7bff6sfyskx3aukmzthsutd7blbme36mjkavrdggrnqowu",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n63fauurip2o"
+    }
   }
 }
