@@ -334,5 +334,49 @@
       "cid": "bafyreic2np6n7tefdnjv2ciuwb47aqhunrfopcsbtaogwuftpdlgv2errq",
       "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5zwbqtftx2o"
     }
+  },
+  "github.com/copilotkit/openbot": {
+    "repo_url": "https://github.com/CopilotKit/OpenBot",
+    "name": "CopilotKit/OpenBot",
+    "description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "posted_at": "2027-01-01T18:15:31.321715Z",
+    "telegram": {
+      "message_id": 35,
+      "url": "https://t.me/AIAutomationPlaybook/35",
+      "content": {
+        "text": "📦 CopilotKit/OpenBot\n\nThe open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.\n\n⭐ 17,224 stars · 💻 TypeScript · 📄 MIT\n\n🔗 github.com/CopilotKit/OpenBot\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
+        "entities": [
+          {
+            "offset": 3,
+            "length": 18,
+            "type": "bold"
+          },
+          {
+            "offset": 221,
+            "length": 29,
+            "type": "text_link",
+            "url": "https://github.com/CopilotKit/OpenBot"
+          },
+          {
+            "offset": 306,
+            "length": 13,
+            "type": "hashtag"
+          },
+          {
+            "offset": 320,
+            "length": 11,
+            "type": "hashtag"
+          }
+        ],
+        "kind": "text"
+      }
+    },
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n62sk47u3f2c",
+      "cid": "bafyreigdgshj6r4m5p4tqfmeq2efueybvjufdmfrzcuglvninaczmpmmfa",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n62sk47u3f2c"
+    }
   }
 }
