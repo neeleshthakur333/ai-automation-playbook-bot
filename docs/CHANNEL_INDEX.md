@@ -1,6 +1,6 @@
 # AI Automation Playbook channel index
 
-Posts 1–33 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Start with a tool's announcement, then read its review for the setup steps and test results.
+Posts 1–34 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Start with a tool's announcement, then read its review for the setup steps and test results.
 
 | ID | Type | Tool | Linked IDs |
 |---|---|---|---|
@@ -36,6 +36,7 @@ Posts 1–33 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Star
 | [30](https://t.me/AIAutomationPlaybook/30) | Announcement | [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | — |
 | [32](https://t.me/AIAutomationPlaybook/32) | Review photo | [SigmaShake](https://github.com/sigmashakeinc/sigmashake) | [33](https://t.me/AIAutomationPlaybook/33) |
 | [33](https://t.me/AIAutomationPlaybook/33) | Review text | [SigmaShake](https://github.com/sigmashakeinc/sigmashake) | [32](https://t.me/AIAutomationPlaybook/32) |
+| [34](https://t.me/AIAutomationPlaybook/34) | Announcement | [aicodedecode/awesome-muse-skills](https://github.com/aicodedecode/awesome-muse-skills) | — |
 
 ## Setup steps in reviews
 

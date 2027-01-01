@@ -280,5 +280,59 @@
       "cid": "bafyreih7m32jw6eb552iv62crbu4nbivxwxe5mybu5bbwmkuermn5ipejm",
       "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5ynckxy2s2l"
     }
+  },
+  "github.com/aicodedecode/awesome-muse-skills": {
+    "repo_url": "https://github.com/aicodedecode/awesome-muse-skills",
+    "name": "aicodedecode/awesome-muse-skills",
+    "description": "3,485 agent awesome skills for Muse & other AI agents — 950 originals + 2,535 curated in SKILL.md. Works with Muse, Claude, ChatGPT, Grok, Antigravity. Safety-reviewed & free, by Abhit Tomar · museaicodes.com",
+    "language": "Python",
+    "license": "MIT",
+    "posted_at": "2027-01-01T09:49:46.210998Z",
+    "telegram": {
+      "message_id": 34,
+      "url": "https://t.me/AIAutomationPlaybook/34",
+      "content": {
+        "text": "📦 aicodedecode/awesome-muse-skills\n\n3,485 agent awesome skills for Muse & other AI agents — 950 originals + 2,535 curated in SKILL.md. Works with Muse, Claude, ChatGPT, Grok, Antigravity. Safety-reviewed & free, by Abhit Tomar · museaicodes.com\n\n⭐ 1,311 stars · 💻 Python · 📄 MIT\n\n🔗 github.com/aicodedecode/awesome-muse-skills\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
+        "entities": [
+          {
+            "offset": 3,
+            "length": 32,
+            "type": "bold"
+          },
+          {
+            "offset": 126,
+            "length": 8,
+            "type": "url"
+          },
+          {
+            "offset": 230,
+            "length": 15,
+            "type": "url"
+          },
+          {
+            "offset": 286,
+            "length": 43,
+            "type": "text_link",
+            "url": "https://github.com/aicodedecode/awesome-muse-skills"
+          },
+          {
+            "offset": 385,
+            "length": 13,
+            "type": "hashtag"
+          },
+          {
+            "offset": 399,
+            "length": 11,
+            "type": "hashtag"
+          }
+        ],
+        "kind": "text"
+      }
+    },
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n5zwbqtftx2o",
+      "cid": "bafyreic2np6n7tefdnjv2ciuwb47aqhunrfopcsbtaogwuftpdlgv2errq",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n5zwbqtftx2o"
+    }
   }
 }
