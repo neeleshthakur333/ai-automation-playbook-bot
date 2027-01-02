@@ -422,5 +422,49 @@
       "cid": "bafyreihcqf2q7bff6sfyskx3aukmzthsutd7blbme36mjkavrdggrnqowu",
       "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n63fauurip2o"
     }
+  },
+  "github.com/arroxy/arroxy": {
+    "repo_url": "https://github.com/Arroxy/Arroxy",
+    "name": "Arroxy/Arroxy",
+    "description": "Free, open-source downloader for YouTube and thousands of other sites, on Windows, macOS and Linux. Videos, music, pictures, galleries and manga, up to 8K HDR with Dolby audio. Playlists, channels, subtitles, SponsorBlock. Built-in browser with sign-in, a command line, and MCP for your AI agent. No ads.",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "posted_at": "2027-01-02T06:24:34.067172Z",
+    "telegram": {
+      "message_id": 37,
+      "url": "https://t.me/AIAutomationPlaybook/37",
+      "content": {
+        "text": "📦 Arroxy/Arroxy\n\nFree, open-source downloader for YouTube and thousands of other sites, on Windows, macOS and Linux. Videos, music, pictures, galleries and manga, up to 8K HDR with Dolby audio. Playlists, channels, subtitles, SponsorBlock. Built-in browser with sign-in, a command line, and MCP for your AI agent. No ads.\n\n⭐ 1,148 stars · 💻 TypeScript · 📄 AGPL-3.0\n\n🔗 github.com/Arroxy/Arroxy\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
+        "entities": [
+          {
+            "offset": 3,
+            "length": 13,
+            "type": "bold"
+          },
+          {
+            "offset": 372,
+            "length": 24,
+            "type": "text_link",
+            "url": "https://github.com/Arroxy/Arroxy"
+          },
+          {
+            "offset": 452,
+            "length": 13,
+            "type": "hashtag"
+          },
+          {
+            "offset": 466,
+            "length": 11,
+            "type": "hashtag"
+          }
+        ],
+        "kind": "text"
+      }
+    },
+    "bluesky": {
+      "uri": "at://did:plc:bgszedeqtcw3gonr3tuw5c2h/app.bsky.feed.post/3n643bqlppj2q",
+      "cid": "bafyreihjy4dedhkauzlyrsl4gwimregtmgl76jfhivf62uvbxnstgiss5y",
+      "url": "https://bsky.app/profile/aiautoplaybook.bsky.social/post/3n643bqlppj2q"
+    }
   }
 }

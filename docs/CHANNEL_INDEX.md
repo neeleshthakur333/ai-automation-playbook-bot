@@ -1,6 +1,6 @@
 # AI Automation Playbook channel index
 
-Posts 1–36 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Start with a tool's announcement, then read its review for the setup steps and test results.
+Posts 1–37 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Start with a tool's announcement, then read its review for the setup steps and test results.
 
 | ID | Type | Tool | Linked IDs |
 |---|---|---|---|
@@ -39,6 +39,7 @@ Posts 1–36 in [@AIAutomationPlaybook](https://t.me/AIAutomationPlaybook). Star
 | [34](https://t.me/AIAutomationPlaybook/34) | Announcement | [aicodedecode/awesome-muse-skills](https://github.com/aicodedecode/awesome-muse-skills) | — |
 | [35](https://t.me/AIAutomationPlaybook/35) | Announcement | [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) | — |
 | [36](https://t.me/AIAutomationPlaybook/36) | Announcement | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | — |
+| [37](https://t.me/AIAutomationPlaybook/37) | Announcement | [Arroxy/Arroxy](https://github.com/Arroxy/Arroxy) | — |
 
 ## Setup steps in reviews
 

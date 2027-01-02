@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:47:05Z",
+  "generated_at": "2027-01-02T06:24:27Z",
   "sources": {
     "x": {
       "status": "skipped",
@@ -68,6 +68,18 @@
       ]
     },
     {
+      "title": "Show HN: Realdetector MCP – Reality check and injection firewall for AI agents",
+      "url": "https://realdetector.ai/agents",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-31",
+      "score": 5,
+      "github_repos": [
+        "https://github.com/jommas/realdetector-mcp"
+      ]
+    },
+    {
       "title": "Show HN: Isolyn a policy-driven execution engine for Wasmtime and gVisor",
       "url": "https://github.com/aamirabid-org/isolyn",
       "sources": [
@@ -77,18 +89,6 @@
       "score": 4,
       "github_repos": [
         "https://github.com/aamirabid-org/isolyn"
-      ]
-    },
-    {
-      "title": "Show HN: Realdetector MCP – Reality check and injection firewall for AI agents",
-      "url": "https://realdetector.ai/agents",
-      "sources": [
-        "hackernews"
-      ],
-      "published_at": "2026-12-31",
-      "score": 3,
-      "github_repos": [
-        "https://github.com/jommas/realdetector-mcp"
       ]
     },
     {
@@ -110,7 +110,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-23",
-      "score": 2762,
+      "score": 2768,
       "github_repos": []
     },
     {
@@ -120,7 +120,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-24",
-      "score": 2048,
+      "score": 2049,
       "github_repos": []
     },
     {
@@ -140,7 +140,7 @@
         "hackernews"
       ],
       "published_at": "2026-12-26",
-      "score": 1684,
+      "score": 1688,
       "github_repos": []
     },
     {
@@ -150,7 +150,17 @@
         "hackernews"
       ],
       "published_at": "2026-12-28",
-      "score": 7,
+      "score": 9,
+      "github_repos": []
+    },
+    {
+      "title": "7,644 handcrafted icons for designers, developers, and AI-powered workflows",
+      "url": "https://icons.stylokit.com/",
+      "sources": [
+        "hackernews"
+      ],
+      "published_at": "2026-12-29",
+      "score": 4,
       "github_repos": []
     }
   ]
