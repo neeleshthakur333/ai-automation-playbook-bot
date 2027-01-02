@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_update_id": 529195513,
+  "last_update_id": 529195514,
   "threads": {
     "-1005608684367:23": 25,
     "-1005608684367:24": 26,
@@ -12,7 +12,8 @@
     "-1005608684367:30": 32,
     "-1005608684367:31": 33,
     "-1005608684367:32": 34,
-    "-1005608684367:33": 35
+    "-1005608684367:33": 35,
+    "-1005608684367:34": 36
   },
   "comments": {},
   "channel_posts": {
@@ -26,6 +27,7 @@
     "32": "📸 SigmaShake dashboard from our local test: a publishing request waiting for approval, and the audit log of allowed and blocked actions.\n\n🔗 github.com/sigmashakeinc/sigmashake",
     "33": "🧪 SigmaShake: hands-on review\n\n🔗 github.com/sigmashakeinc/sigmashake\n📸 Test screenshot: https://t.me/AIAutomationPlaybook/32\n\n🧩 What we tried\nSigmaShake is a free Apache-2.0 tool that checks what an AI coding agent is about to do against local rules. We found it through Show HN and wanted to see whether it would stop risky commands while letting normal work through.\n\n⚙️ Setup\n1. Cloned the repo: git clone --depth 1 https://github.com/sigmashakeinc/sigmashake\n2. Built it in sigmashake-gov/go with go build -o ../../../bin/ssg ./cmd/ssg, which placed it in a bin folder beside the cloned repo.\n3. Added the resulting bin folder to PATH.\n4. In a test project, ran ssg init --client=claude-code --project-only --no-devkit --no-autostart --no-agentkit --yes.\n5. Checked rules with ssg lint and started the dashboard with ssg serve --no-browser --port 5599.\n\n🧪 Test results\n• Built from source in 32.806 s, including downloading Go dependencies. Initialization installed 121 default rules.\n• Sent 7 simulated Claude Code actions through the installed hook. It allowed 3 normal actions and blocked 4: deleting a file with rm -rf, a force push, reading .env, and overwriting a report protected by a custom rule.\n• Denied one publishing request in the dashboard and approved another. After approval, our test ran the local publishing script. The exported audit log had 37 entries.\n• Across 10 different commands, SigmaShake reported a median evaluation time of 6.78 ms. The README advertises sub-2ms evaluation.\n\n⚠️ What didn't work\nRepeating the same command quickly triggered its loop guard. Review the Claude settings after setup: init added broad permissions such as Bash(*) alongside its deny list. The dashboard started without login authentication even though the help text says authentication is on by default. We used scripted tool calls, without running a live Claude Code session.\n\n💰 Cost\n$0. No account or API key was needed. We built it with Go; the project also publishes release binaries.\n\n⚖️ Founder review\nOur CEO, CTO, CFO and CMO review supports a free trial for teams using several coding agents. They would skip building a competing tool, since coding agents already have permission controls.\n\n📌 Verdict\nWorth trying in a test project if you want one set of rules for your coding agents. Check its permission changes first, and keep using a sandbox for untrusted work.\n\n💬 Which actions should a coding agent never run without asking you?\n\n#AIAutomation #HandsOnReview",
     "34": "📦 aicodedecode/awesome-muse-skills\n\n3,485 agent awesome skills for Muse & other AI agents — 950 originals + 2,535 curated in SKILL.md. Works with Muse, Claude, ChatGPT, Grok, Antigravity. Safety-reviewed & free, by Abhit Tomar · museaicodes.com\n\n⭐ 1,311 stars · 💻 Python · 📄 MIT\n\n🔗 github.com/aicodedecode/awesome-muse-skills\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
-    "35": "📦 CopilotKit/OpenBot\n\nThe open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.\n\n⭐ 17,224 stars · 💻 TypeScript · 📄 MIT\n\n🔗 github.com/CopilotKit/OpenBot\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource"
+    "35": "📦 CopilotKit/OpenBot\n\nThe open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.\n\n⭐ 17,224 stars · 💻 TypeScript · 📄 MIT\n\n🔗 github.com/CopilotKit/OpenBot\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource",
+    "36": "📦 BitterSecurity/Decepticon\n\nAutonomous Hacking Agent for Red Team\n\n⭐ 34,190 stars · 💻 Python · 📄 Apache-2.0\n\n🔗 github.com/BitterSecurity/Decepticon\n\n💬 Have you used this tool? Tell us in the comments.\n\n#AIAutomation #OpenSource"
   }
 }
